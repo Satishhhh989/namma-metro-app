@@ -4,30 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Namma Metro Discovery — Bengaluru Metro &amp; Neighbourhood Guide</title>
-  <meta name="description" content="Navigate all four active Bengaluru Namma Metro corridors, calculate fares and interchanges, and discover curated places within walking distance of every station gate.">
-  <meta name="theme-color" content="#FBF9F5">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151517'/%3E%3Crect x='6' y='9' width='20' height='2.8' rx='1.4' fill='%237B2D8E'/%3E%3Crect x='6' y='14.6' width='20' height='2.8' rx='1.4' fill='%23009933'/%3E%3Crect x='6' y='20.2' width='13' height='2.8' rx='1.4' fill='%23D9A300'/%3E%3Ccircle cx='23.5' cy='21.6' r='2.2' fill='%23E91E63'/%3E%3C/svg%3E">
-  <link rel="preload" href="./fonts/fraunces_600.ttf" as="font" type="font/ttf" crossorigin>
+  <title>Namma Metro Discovery — Bengaluru Transit &amp; City Guide</title>
+  <meta name="description" content="Ride all four Bengaluru Namma Metro lines, check exact token and Smart Card fares, and discover cafes, parks, and landmarks outside every station gate.">
+  <meta name="theme-color" content="#FCFBF8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161618'/%3E%3Crect x='6' y='9' width='20' height='2.8' rx='1.4' fill='%237B2D8E'/%3E%3Crect x='6' y='14.6' width='20' height='2.8' rx='1.4' fill='%23009933'/%3E%3Crect x='6' y='20.2' width='13' height='2.8' rx='1.4' fill='%23D9A300'/%3E%3Ccircle cx='23.5' cy='21.6' r='2.2' fill='%23E91E63'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Shantell+Sans:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="preload" href="./fonts/plus_jakarta_sans_400.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/plus_jakarta_sans_600.ttf" as="font" type="font/ttf" crossorigin>
   <style>
-    @font-face {
-      font-family: "Fraunces";
-      src: url("./fonts/fraunces_600.ttf") format("truetype");
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Fraunces";
-      src: url("./fonts/fraunces_700.ttf") format("truetype");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
     @font-face {
       font-family: "Plus Jakarta Sans";
       src: url("./fonts/plus_jakarta_sans_400.ttf") format("truetype");
@@ -64,23 +50,24 @@
 
     @layer base {
       :root {
-        --bg-ivory: #FBF9F5;
-        --bg-warm: #F3EFE7;
+        --bg: #FCFBF8;
+        --bg-soft: #F4F0E7;
+        --bg-dark: #141416;
         --surface: #FFFFFF;
-        --ink: #151517;
-        --ink-secondary: #5A5960;
-        --ink-muted: #84838A;
-        --hairline: rgba(21, 21, 23, 0.09);
-        --hairline-strong: rgba(21, 21, 23, 0.16);
-        --action-blue: #0066CC;
+        --ink: #17171A;
+        --ink-secondary: #58575F;
+        --ink-muted: #88868F;
+        --hairline: rgba(23, 23, 26, 0.09);
+        --hairline-strong: rgba(23, 23, 26, 0.17);
+        --hairline-dark: rgba(252, 251, 248, 0.14);
 
-        /* Purposeful BMRCL Namma Metro Line Identity */
         --line-purple: #7B2D8E;
         --line-green: #009933;
-        --line-yellow: #C99700;
+        --line-yellow: #D9A300;
         --line-pink: #E91E63;
 
-        --font-serif: "Fraunces", Georgia, serif;
+        --font-doodle: "Shantell Sans", "Fredoka", "Plus Jakarta Sans", cursive, sans-serif;
+        --font-round: "Fredoka", "Plus Jakarta Sans", sans-serif;
         --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
         color-scheme: light;
@@ -99,7 +86,9 @@
 
       body {
         margin: 0;
-        background-color: var(--bg-ivory);
+        background-color: var(--bg);
+        background-image: radial-gradient(rgba(23, 23, 26, 0.048) 1px, transparent 1px);
+        background-size: 26px 26px;
         color: var(--ink);
         font-family: var(--font-sans);
         font-size: 16px;
@@ -122,62 +111,69 @@
         color: inherit;
       }
 
-      :where(a:any-link, button):focus-visible {
-        outline: 2.5px solid var(--action-blue);
+      :where(a:any-link, button, summary):focus-visible {
+        outline: 2.5px solid #0066CC;
         outline-offset: 3px;
-        border-radius: 6px;
+        border-radius: 8px;
       }
     }
 
     @layer layout {
-      .container {
-        width: min(1120px, 100% - 3rem);
+      .wrap {
+        width: min(1140px, 100% - 3rem);
         margin-inline: auto;
       }
 
       @media (max-width: 640px) {
-        .container {
-          width: min(1120px, 100% - 2.25rem);
+        .wrap {
+          width: min(1140px, 100% - 2rem);
         }
       }
 
-      /* Navigation */
+      /* Floating Capsule Header Bar */
       .site-header {
         position: sticky;
-        top: 0;
+        top: 12px;
         z-index: 30;
-        background-color: rgba(251, 249, 245, 0.88);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-bottom: 1px solid var(--hairline);
+        padding-inline: 1rem;
+        pointer-events: none;
       }
 
-      .nav-bar {
+      .nav-capsule {
+        width: min(1100px, 100%);
+        margin-inline: auto;
+        pointer-events: auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.25rem;
-        padding-block: 0.9rem;
+        gap: 1rem;
+        padding: 0.55rem 0.65rem 0.55rem 1.15rem;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--hairline);
+        box-shadow: 0 8px 28px -14px rgba(23, 23, 26, 0.14);
       }
 
       .nav-right {
         display: flex;
         align-items: center;
-        gap: 1.75rem;
+        gap: 1.5rem;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 1.75rem;
+        gap: 1.5rem;
         list-style: none;
         padding: 0;
-        font-size: 0.9rem;
-        font-weight: 500;
+        font-size: 0.88rem;
+        font-weight: 600;
         color: var(--ink-secondary);
       }
 
-      @media (max-width: 720px) {
+      @media (max-width: 680px) {
         .nav-links {
           display: none;
         }
@@ -185,108 +181,98 @@
 
       /* Hero */
       .hero {
-        padding-block: clamp(2.25rem, 4.5vw, 3.6rem) clamp(2.75rem, 5vw, 4.25rem);
+        padding-block: clamp(2.25rem, 4.5vw, 3.6rem) clamp(3rem, 5.5vw, 4.75rem);
         border-bottom: 1px solid var(--hairline);
       }
 
-      .hero-layout {
+      .hero-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-        gap: clamp(2.5rem, 5vw, 4.75rem);
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(2rem, 4.5vw, 4rem);
         align-items: center;
       }
 
       @media (max-width: 900px) {
-        .hero-layout {
+        .hero-grid {
           grid-template-columns: 1fr;
           gap: 2.75rem;
+          text-align: center;
         }
       }
 
-      /* Editorial Story Chapters */
-      .chapter {
-        padding-block: clamp(4rem, 7.5vw, 6.5rem);
+      /* Explorer */
+      .explorer {
+        padding-block: clamp(4rem, 6.8vw, 6rem);
         border-bottom: 1px solid var(--hairline);
+        background-color: var(--surface);
       }
 
-      .chapter--warm {
-        background-color: var(--bg-warm);
-      }
-
-      .split {
+      .explorer-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: clamp(2.5rem, 6vw, 5.5rem);
+        grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+        gap: clamp(2.25rem, 5.5vw, 5rem);
         align-items: center;
       }
 
-      .split--wide-media {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      }
-
       @media (max-width: 860px) {
-        .split,
-        .split--wide-media {
+        .explorer-grid {
           grid-template-columns: 1fr;
           gap: 2.25rem;
         }
-
-        .mobile-text-first .media-col {
-          order: 2;
-        }
-
-        .mobile-text-first .text-col {
-          order: 1;
-        }
       }
 
-      /* How It Works */
-      .process {
-        padding-block: clamp(4rem, 7vw, 6rem);
+      /* Bengaluru Photo Mosaic */
+      .mosaic-section {
+        padding-block: clamp(4rem, 6.5vw, 5.75rem);
         border-bottom: 1px solid var(--hairline);
       }
 
-      .process-grid {
+      .mosaic-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 2.5rem;
-        list-style: none;
-        padding: 0;
-        margin-top: 2.75rem;
+        grid-template-columns: 1.15fr 1fr 1fr 0.95fr;
+        gap: 1.1rem;
+        margin-top: 2.25rem;
+      }
+
+      @media (max-width: 960px) {
+        .mosaic-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .mosaic-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Corridors */
+      .corridors-section {
+        padding-block: clamp(3.75rem, 6vw, 5.5rem);
+        background-color: var(--surface);
+      }
+
+      /* Dark Download Bookend */
+      .download-band {
+        background-color: var(--bg-dark);
+        color: #FCFBF8;
+        padding-block: clamp(4rem, 7vw, 6rem) 2.5rem;
+      }
+
+      .download-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 2.5rem 4rem;
+        align-items: end;
+        padding-bottom: clamp(2.75rem, 4.5vw, 4rem);
+        border-bottom: 1px solid var(--hairline-dark);
       }
 
       @media (max-width: 820px) {
-        .process-grid {
+        .download-top {
           grid-template-columns: 1fr;
-          gap: 2rem;
-          margin-top: 2rem;
+          align-items: start;
         }
-      }
-
-      /* Download Band */
-      .download-band {
-        padding-block: clamp(4rem, 7.5vw, 6.5rem);
-        background-color: var(--bg-warm);
-      }
-
-      .download-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: clamp(2rem, 5vw, 4.5rem);
-        align-items: start;
-      }
-
-      @media (max-width: 860px) {
-        .download-layout {
-          grid-template-columns: 1fr;
-          gap: 2.5rem;
-        }
-      }
-
-      .site-footer {
-        padding-block: 2.25rem;
-        border-top: 1px solid var(--hairline);
-        background-color: var(--bg-ivory);
       }
 
       .footer-bar {
@@ -295,28 +281,33 @@
         justify-content: space-between;
         align-items: center;
         gap: 1rem 2rem;
-        font-size: 0.875rem;
-        color: var(--ink-secondary);
+        padding-top: 1.85rem;
+        font-size: 0.85rem;
+        color: rgba(252, 251, 248, 0.62);
       }
     }
 
     @layer components {
-      /* Brand Emblem */
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 0.65rem;
+        gap: 0.6rem;
         text-decoration: none;
-        font-weight: 600;
-        font-size: 0.95rem;
-        letter-spacing: -0.015em;
-        color: var(--ink);
+        font-family: var(--font-doodle);
+        font-weight: 700;
+        font-size: 0.96rem;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-muted {
+        font-weight: 500;
+        color: var(--ink-secondary);
       }
 
       .nav-links a {
         text-decoration: none;
         padding-block: 0.25rem;
-        transition: color 0.16s ease;
+        transition: color 0.15s ease;
       }
 
       .nav-links a:hover {
@@ -326,16 +317,17 @@
       .nav-cta {
         display: inline-flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.4rem;
         padding: 0.5rem 1.05rem;
         border-radius: 999px;
         background-color: var(--ink);
-        color: var(--bg-ivory);
+        color: var(--bg);
         text-decoration: none;
+        font-family: var(--font-round);
         font-size: 0.84rem;
         font-weight: 600;
         min-block-size: 36px;
-        transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.15s ease, opacity 0.15s ease;
       }
 
       .nav-cta:hover {
@@ -343,455 +335,620 @@
       }
 
       .nav-cta:active {
-        transform: scale(0.97);
+        transform: scale(0.96);
       }
 
-      /* Hero Typography & Actions */
-      .corridor-indicator {
+      /* Expressive Hero Typography */
+      .hero-eyebrow {
         display: inline-flex;
         align-items: center;
         gap: 0.55rem;
-        margin-bottom: 1.35rem;
-        font-size: 0.85rem;
-        font-weight: 500;
+        margin-bottom: 1.1rem;
+        padding: 0.35rem 0.85rem 0.35rem 0.65rem;
+        border-radius: 999px;
+        background-color: var(--surface);
+        border: 1px solid var(--hairline);
+        font-family: var(--font-doodle);
+        font-weight: 600;
+        font-size: 0.86rem;
         color: var(--ink-secondary);
-      }
-
-      .corridor-bars {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-      }
-
-      .corridor-bars span {
-        display: block;
-        width: 14px;
-        height: 3.5px;
-        border-radius: 2px;
       }
 
       .hero-title {
-        font-family: var(--font-serif);
-        font-weight: 600;
-        font-size: clamp(2.45rem, 4.7vw, 3.85rem);
-        line-height: 1.04;
-        letter-spacing: -0.03em;
+        font-family: var(--font-doodle);
+        font-weight: 700;
+        font-size: clamp(2.45rem, 4.6vw, 3.85rem);
+        line-height: 1.09;
+        letter-spacing: -0.025em;
+        margin-bottom: 1.2rem;
         color: var(--ink);
-        max-width: 15ch;
-        margin-bottom: 1.25rem;
       }
 
-      .hero-lead {
-        font-size: clamp(1.03rem, 1.35vw, 1.15rem);
+      .hero-title-accent {
+        position: relative;
+        display: inline-block;
+        color: var(--ink);
+      }
+
+      .hero-swoosh {
+        position: absolute;
+        left: -4px;
+        right: -4px;
+        bottom: -8px;
+        width: calc(100% + 8px);
+        height: 14px;
+        pointer-events: none;
+      }
+
+      .hero-sub {
+        font-size: clamp(1.02rem, 1.3vw, 1.12rem);
         color: var(--ink-secondary);
-        max-width: 44ch;
-        line-height: 1.62;
-        margin-bottom: 2.1rem;
+        max-width: 43ch;
+        margin-bottom: 1.9rem;
+        line-height: 1.65;
       }
 
-      .hero-actions {
-        display: flex;
+      @media (max-width: 900px) {
+        .hero-sub {
+          margin-inline: auto;
+        }
+      }
+
+      .hero-cta-wrap {
+        display: inline-flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 1rem 1.5rem;
-        margin-bottom: 1.15rem;
+        gap: 1rem 1.35rem;
       }
 
-      .btn-primary {
+      @media (max-width: 900px) {
+        .hero-cta-wrap {
+          justify-content: center;
+        }
+      }
+
+      .btn-sketch {
         display: inline-flex;
         align-items: center;
-        gap: 0.7rem;
-        padding: 0.95rem 1.55rem;
-        border-radius: 12px;
+        gap: 0.68rem;
+        padding: 0.92rem 1.65rem;
+        border-radius: 999px;
         background-color: var(--ink);
-        color: var(--bg-ivory);
+        color: var(--bg);
         text-decoration: none;
+        font-family: var(--font-round);
         font-weight: 600;
-        font-size: 0.96rem;
+        font-size: 0.98rem;
         letter-spacing: -0.01em;
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 #7B2D8E;
         min-block-size: 48px;
-        transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
       }
 
-      .btn-primary:hover {
-        opacity: 0.9;
+      .btn-sketch:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 5px 5px 0 #009933;
       }
 
-      .btn-primary:active {
-        transform: scale(0.975);
+      .btn-sketch:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 #009933;
       }
 
-      .link-subtle {
+      .btn-sketch--light {
+        background-color: #FCFBF8;
+        color: #141416;
+        border-color: #FCFBF8;
+        box-shadow: 4px 4px 0 #D9A300;
+      }
+
+      .btn-sketch--light:hover {
+        box-shadow: 5px 5px 0 #E91E63;
+      }
+
+      .doodle-arrow-note {
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        font-size: 0.92rem;
+        gap: 0.45rem;
+        font-family: var(--font-doodle);
+        font-size: 0.88rem;
         font-weight: 600;
-        color: var(--ink);
-        text-decoration: none;
-        padding-block: 0.4rem;
-        border-bottom: 1px solid var(--hairline-strong);
-        transition: border-color 0.16s ease, color 0.16s ease;
+        color: var(--ink-secondary);
       }
 
-      .link-subtle:hover {
-        color: var(--action-blue);
-        border-color: var(--action-blue);
-      }
-
-      .hero-footnote {
+      .hero-note {
+        margin-top: 1.2rem;
         font-size: 0.84rem;
         color: var(--ink-muted);
       }
 
-      /* Hardware Presentation Frame */
-      .stage {
-        background-color: var(--bg-warm);
-        border-radius: 26px;
-        padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      /* Clean Unobstructed Hero Showcase with Playful Note Tags */
+      .hero-showcase {
+        position: relative;
         display: flex;
-        flex-direction: column;
+        justify-content: center;
         align-items: center;
-        gap: 1.25rem;
+        padding-block: 1rem;
       }
 
-      .chapter--warm .stage {
-        background-color: var(--bg-ivory);
+      .hero-halo {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: min(100%, 420px);
+        padding-block: 1rem;
+        background: radial-gradient(circle at 50% 50%, rgba(235, 226, 208, 0.62) 0%, rgba(252, 251, 248, 0) 72%);
       }
 
-      .phone-bevel {
-        width: min(100%, 285px);
-        background-color: #161618;
-        padding: 9px;
+      .device {
+        background-color: #17171A;
+        padding: 7px;
         border-radius: 36px;
         box-shadow:
-          0 24px 48px -20px rgba(21, 21, 23, 0.22),
-          0 2px 8px rgba(21, 21, 23, 0.08);
+          0 28px 56px -20px rgba(23, 23, 26, 0.25),
+          0 4px 12px rgba(23, 23, 26, 0.08);
       }
 
-      .phone-bevel img {
-        width: 100%;
-        border-radius: 28px;
+      .device img {
+        border-radius: 29px;
         aspect-ratio: 717 / 1600;
         object-fit: cover;
-        transition: opacity 0.22s ease;
+        transition: opacity 0.2s ease;
       }
 
-      .phone-bevel--hero {
-        width: min(100%, 246px);
+      .device--hero {
+        width: min(100%, 262px);
+        position: relative;
+        z-index: 2;
       }
 
-      .phone-bevel--compact {
-        width: min(100%, 248px);
-      }
-
-      .theme-switch {
-        display: inline-flex;
+      /* Playful Floating Sticker Callouts anchored safely outside the phone frame */
+      .doodle-callout {
+        position: absolute;
+        z-index: 4;
         background-color: var(--surface);
-        padding: 3px;
+        border: 1.5px solid var(--ink);
         border-radius: 999px;
-        border: 1px solid var(--hairline);
-      }
-
-      .theme-switch button {
-        appearance: none;
-        border: none;
-        background: transparent;
-        color: var(--ink-secondary);
-        font-family: inherit;
+        padding: 0.42rem 0.85rem;
+        font-family: var(--font-doodle);
         font-size: 0.8rem;
         font-weight: 600;
-        padding: 0.35rem 0.9rem;
-        border-radius: 999px;
-        cursor: pointer;
-        min-block-size: 30px;
-        transition: background-color 0.16s ease, color 0.16s ease;
-      }
-
-      .theme-switch button[aria-pressed="true"] {
-        background-color: var(--ink);
-        color: var(--bg-ivory);
-      }
-
-      /* Dual Phone Staggered Showcase */
-      .dual-stage {
-        background-color: var(--bg-warm);
-        border-radius: 26px;
-        padding: clamp(1.5rem, 3.5vw, 2.5rem);
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(0.85rem, 2vw, 1.5rem);
-        align-items: start;
-      }
-
-      .dual-stage .phone-secondary {
-        margin-top: 2.25rem;
-      }
-
-      @media (max-width: 560px) {
-        .dual-stage {
-          padding: 1.25rem;
-          gap: 0.75rem;
-        }
-        .dual-stage .phone-secondary {
-          margin-top: 1.25rem;
-        }
-        .phone-bevel {
-          border-radius: 26px;
-          padding: 6px;
-        }
-        .phone-bevel img {
-          border-radius: 20px;
-        }
-      }
-
-      /* Editorial Prose */
-      .chapter-label {
-        display: inline-block;
-        font-size: 0.84rem;
-        font-weight: 600;
-        color: var(--ink-secondary);
-        margin-bottom: 0.75rem;
-      }
-
-      .chapter-heading {
-        font-family: var(--font-serif);
-        font-weight: 600;
-        font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-        line-height: 1.12;
-        letter-spacing: -0.025em;
         color: var(--ink);
-        max-width: 18ch;
-        margin-bottom: 1.05rem;
-      }
-
-      .chapter-copy {
-        font-size: 1rem;
-        color: var(--ink-secondary);
-        max-width: 44ch;
-        line-height: 1.65;
-      }
-
-      .chapter-copy + .chapter-copy {
-        margin-top: 0.9rem;
-      }
-
-      /* Corridor Reference List (Semantic Lines) */
-      .corridor-list {
-        list-style: none;
-        padding: 0;
-        margin-top: 1.75rem;
-        border-top: 1px solid var(--hairline);
-        max-width: 44ch;
-      }
-
-      .corridor-list li {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
-        padding-block: 0.78rem;
-        border-bottom: 1px solid var(--hairline);
-        font-size: 0.9rem;
-      }
-
-      .corridor-name {
+        box-shadow: 3px 3px 0 rgba(23, 23, 26, 0.14);
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
-        font-weight: 600;
-        color: var(--ink);
+        gap: 0.45rem;
+        white-space: nowrap;
       }
 
-      .line-swatch {
-        width: 8px;
-        height: 8px;
+      .callout-dot {
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
         flex-shrink: 0;
       }
 
-      .corridor-route {
+      .callout--top-left {
+        top: 10%;
+        left: -6%;
+        transform: rotate(-3deg);
+      }
+
+      .callout--mid-right {
+        top: 46%;
+        right: -8%;
+        transform: rotate(2.5deg);
+      }
+
+      .callout--bottom-left {
+        bottom: 12%;
+        left: -4%;
+        transform: rotate(2deg);
+      }
+
+      .doodle-float {
+        position: absolute;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .doodle-spark-tr {
+        top: 6%;
+        right: 6%;
+      }
+
+      .doodle-loop-br {
+        bottom: 10%;
+        right: 4%;
+      }
+
+      @media (max-width: 560px) {
+        .doodle-callout,
+        .doodle-float {
+          display: none;
+        }
+        .device--hero {
+          width: min(100%, 242px);
+        }
+      }
+
+      /* Section Headings */
+      .section-heading {
+        font-family: var(--font-doodle);
+        font-weight: 700;
+        font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.5rem;
+      }
+
+      .doodle-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-doodle);
+        font-size: 0.9rem;
+        font-weight: 600;
         color: var(--ink-secondary);
-        text-align: right;
-      }
-
-      /* Quiet Key Figures in Route Story */
-      .route-highlights {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem 2.5rem;
-        margin-top: 1.85rem;
-        padding-top: 1.45rem;
-        border-top: 1px solid var(--hairline);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .route-highlights dt {
-        font-size: 0.8rem;
-        color: var(--ink-muted);
-        margin-bottom: 0.15rem;
-      }
-
-      .route-highlights dd {
-        margin: 0;
-        font-weight: 600;
-        font-size: 1.05rem;
-        color: var(--ink);
-      }
-
-      /* Walk Highlights */
-      .walk-list {
-        list-style: none;
-        padding: 0;
-        margin-top: 1.6rem;
-        display: grid;
-        gap: 0.95rem;
-        max-width: 42ch;
-      }
-
-      .walk-list li {
-        padding-left: 1rem;
-        border-left: 2px solid var(--hairline-strong);
-      }
-
-      .walk-list strong {
-        display: block;
-        font-size: 0.94rem;
-        font-weight: 600;
-        color: var(--ink);
-      }
-
-      .walk-list span {
-        font-size: 0.88rem;
-        color: var(--ink-secondary);
-      }
-
-      /* How It Works Steps */
-      .process-intro {
-        max-width: 46ch;
-      }
-
-      .process-step {
-        border-top: 1px solid var(--hairline-strong);
-        padding-top: 1.25rem;
-      }
-
-      .process-index {
-        font-family: var(--font-serif);
-        font-weight: 600;
-        font-size: 1.35rem;
-        color: var(--ink-muted);
-        display: block;
-        margin-bottom: 0.7rem;
-      }
-
-      .process-step h3 {
-        font-size: 1.08rem;
-        font-weight: 600;
-        letter-spacing: -0.015em;
         margin-bottom: 0.45rem;
       }
 
-      .process-step p {
-        font-size: 0.93rem;
-        color: var(--ink-secondary);
-      }
-
-      /* Install Panel */
-      .install-notes {
-        background-color: var(--surface);
-        border: 1px solid var(--hairline);
-        border-radius: 20px;
-        padding: clamp(1.4rem, 3vw, 2rem);
-      }
-
-      .install-notes h3 {
-        font-size: 1rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-      }
-
-      .install-steps {
-        padding-left: 1.2rem;
-        color: var(--ink-secondary);
-        font-size: 0.92rem;
+      /* Refined Interactive Explorer Tabs */
+      .feature-tabs {
         display: grid;
         gap: 0.65rem;
-        margin-bottom: 1.35rem;
       }
 
-      .install-steps strong {
-        color: var(--ink);
+      .feature-tab {
+        width: 100%;
+        text-align: left;
+        appearance: none;
+        border: 1.5px solid transparent;
+        border-radius: 16px;
+        background: transparent;
+        padding: 0.95rem 1.1rem;
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.9rem;
+        transition: background-color 0.16s ease, border-color 0.16s ease;
+      }
+
+      .feature-tab:hover {
+        background-color: #F8F6F0;
+      }
+
+      .feature-tab[aria-selected="true"] {
+        background-color: #F6F3EC;
+        border-color: var(--hairline-strong);
+      }
+
+      .tab-accent-bar {
+        width: 4px;
+        height: 22px;
+        border-radius: 999px;
+        background-color: var(--hairline-strong);
+        flex-shrink: 0;
+        margin-top: 2px;
+        transition: height 0.2s ease, background-color 0.2s ease;
+      }
+
+      .feature-tab[aria-selected="true"] .tab-accent-bar {
+        height: 44px;
+        background-color: var(--tab-accent, var(--ink));
+      }
+
+      .tab-content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .feature-tab-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-family: var(--font-round);
+        font-size: 1.05rem;
         font-weight: 600;
+        color: var(--ink-secondary);
+        transition: color 0.15s ease;
       }
 
-      .checksum-row {
-        padding-top: 1rem;
-        border-top: 1px solid var(--hairline);
+      .feature-tab[aria-selected="true"] .feature-tab-title {
+        color: var(--ink);
+      }
+
+      .feature-tab-arrow {
+        font-family: var(--font-doodle);
+        font-size: 1rem;
+        opacity: 0;
+        transform: translateX(-4px);
+        transition: opacity 0.16s ease, transform 0.16s ease;
+      }
+
+      .feature-tab[aria-selected="true"] .feature-tab-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .feature-tab-body {
+        display: none;
+        margin-top: 0.4rem;
+        font-size: 0.92rem;
+        color: var(--ink-secondary);
+        line-height: 1.6;
+        max-width: 44ch;
+      }
+
+      .feature-tab[aria-selected="true"] .feature-tab-body {
+        display: block;
+      }
+
+      .explorer-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.15rem;
+      }
+
+      .device--explorer {
+        width: min(100%, 262px);
+      }
+
+      .map-mode-switch {
+        display: inline-flex;
+        gap: 0.3rem;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid var(--hairline-strong);
+        background-color: var(--bg);
+      }
+
+      .map-mode-switch[hidden] {
+        display: none;
+      }
+
+      .map-mode-switch button {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-family: var(--font-round);
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.32rem 0.9rem;
+        border-radius: 999px;
+        cursor: pointer;
+        min-block-size: 28px;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .map-mode-switch button[aria-pressed="true"] {
+        background-color: var(--ink);
+        color: var(--bg);
+      }
+
+      /* Clean Borderless Bengaluru Photography Strip */
+      .mosaic-header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem 2rem;
+      }
+
+      .mosaic-sub {
+        color: var(--ink-secondary);
+        max-width: 38ch;
+        font-size: 0.95rem;
+      }
+
+      .photo-tile {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 4 / 5;
+        background-color: var(--bg-soft);
+        box-shadow: 0 14px 32px -18px rgba(23, 23, 26, 0.25);
+      }
+
+      @media (max-width: 520px) {
+        .photo-tile {
+          aspect-ratio: 16 / 10;
+        }
+      }
+
+      .photo-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .photo-tile:hover img {
+        transform: scale(1.04);
+      }
+
+      .photo-caption {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        padding: 2.5rem 1.15rem 1.05rem;
+        background: linear-gradient(to top, rgba(18, 18, 20, 0.82), transparent);
+        color: #FCFBF8;
+      }
+
+      .photo-caption strong {
+        display: block;
+        font-family: var(--font-doodle);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .photo-caption span {
+        font-size: 0.8rem;
+        color: rgba(252, 251, 248, 0.82);
+      }
+
+      /* Corridors Timetable */
+      .timetable {
+        margin-top: 1.75rem;
+        border-top: 1.5px solid var(--hairline-strong);
+      }
+
+      .timetable-row {
+        display: grid;
+        grid-template-columns: 1.1fr 1.4fr 0.75fr 1.4fr;
+        gap: 0.75rem 1.5rem;
+        align-items: center;
+        padding-block: 1.15rem;
+        border-bottom: 1px solid var(--hairline);
+        font-size: 0.94rem;
+      }
+
+      @media (max-width: 780px) {
+        .timetable-row {
+          grid-template-columns: 1fr auto;
+          gap: 0.35rem 1rem;
+        }
+        .timetable-hubs {
+          grid-column: 1 / -1;
+          font-size: 0.85rem;
+        }
+      }
+
+      .line-badge {
+        display: inline-flex;
         align-items: center;
         gap: 0.65rem;
-        font-size: 0.8rem;
-        color: var(--ink-muted);
+        font-family: var(--font-round);
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .line-tick {
+        width: 14px;
+        height: 5px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+
+      .timetable-stops {
+        color: var(--ink-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .timetable-hubs {
+        color: var(--ink-secondary);
+      }
+
+      /* Dark Footer Download */
+      .download-title {
+        font-family: var(--font-doodle);
+        font-weight: 700;
+        font-size: clamp(2rem, 3.8vw, 3rem);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        max-width: 16ch;
+      }
+
+      .download-lead {
+        margin-top: 0.9rem;
+        color: rgba(252, 251, 248, 0.74);
+        max-width: 42ch;
+        font-size: 0.98rem;
+      }
+
+      .download-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      .install-disclosure {
+        width: 100%;
+        border-top: 1px solid var(--hairline-dark);
+        padding-top: 1rem;
+        font-size: 0.88rem;
+        color: rgba(252, 251, 248, 0.74);
+      }
+
+      .install-disclosure summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #FCFBF8;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .install-disclosure summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .install-disclosure ol {
+        margin-top: 0.85rem;
+        padding-left: 1.15rem;
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .checksum-line {
+        margin-top: 0.85rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.78rem;
+        color: rgba(252, 251, 248, 0.56);
       }
 
       .copy-btn {
         appearance: none;
-        border: 1px solid var(--hairline-strong);
+        border: 1px solid var(--hairline-dark);
         background: transparent;
-        color: var(--ink);
+        color: #FCFBF8;
         font-family: inherit;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 600;
-        padding: 0.3rem 0.7rem;
-        border-radius: 8px;
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
         cursor: pointer;
-        min-block-size: 28px;
-        transition: background-color 0.15s ease;
       }
 
-      .copy-btn:hover {
-        background-color: var(--bg-warm);
-      }
-
-      .footer-nav {
+      .footer-links {
         display: flex;
         flex-wrap: wrap;
         gap: 1.25rem 1.75rem;
       }
 
-      .footer-nav a {
+      .footer-links a {
         text-decoration: none;
         transition: color 0.15s ease;
       }
 
-      .footer-nav a:hover {
-        color: var(--ink);
+      .footer-links a:hover {
+        color: #FCFBF8;
       }
 
-      /* Gentle entrance transitions (reduced-motion safe) */
       @media (prefers-reduced-motion: no-preference) {
-        .hero-animate {
-          animation: softAppear 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        .hero-copy-col,
+        .hero-showcase {
+          animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .hero-animate-delay {
-          animation: softAppear 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+        .hero-showcase {
+          animation-delay: 0.08s;
         }
-        [data-reveal].will-reveal {
-          opacity: 0;
-          transform: translateY(14px);
-          transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        [data-reveal].will-reveal.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-        @keyframes softAppear {
+        @keyframes popIn {
           from {
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(10px);
           }
           to {
             opacity: 1;
@@ -803,25 +960,26 @@
   </style>
 </head>
 <body>
+  <!-- Sleek Floating Capsule Navbar (No duplicate labels) -->
   <header class="site-header">
-    <div class="container nav-bar">
+    <div class="nav-capsule">
       <a href="#top" class="brand">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect width="24" height="24" rx="6" fill="#151517"/>
-          <rect x="5" y="6.5" width="14" height="2" rx="1" fill="#7B2D8E"/>
-          <rect x="5" y="10.8" width="14" height="2" rx="1" fill="#009933"/>
-          <rect x="5" y="15.1" width="9" height="2" rx="1" fill="#D9A300"/>
-          <circle cx="17.2" cy="16.1" r="1.5" fill="#E91E63"/>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="7" fill="#17171A"/>
+          <path d="M5 7.5c4.5-.8 9.5.6 14-.4" stroke="#7B2D8E" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M5 12c4.5.7 9.5-.8 14 .2" stroke="#009933" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M5 16.5c3.5-.5 6.5.5 9.5 0" stroke="#D9A300" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="18" cy="16.5" r="1.8" fill="#E91E63"/>
         </svg>
-        <span>Namma Metro Discovery</span>
+        <span>Namma Metro <span class="brand-muted">Discovery</span></span>
       </a>
 
       <div class="nav-right">
         <nav aria-label="Primary">
           <ul class="nav-links">
-            <li><a href="#capabilities">Capabilities</a></li>
-            <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="#download">Download</a></li>
+            <li><a href="#overview">Screens</a></li>
+            <li><a href="#corridors">Corridors</a></li>
+            <li><a href="#explore">Bengaluru</a></li>
           </ul>
         </nav>
 
@@ -830,369 +988,436 @@
           href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk"
           download="BengaluruMetroDiscovery.apk"
         >
-          <span>Download APK</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5v7.5m0 0L4.75 6.75M8 10l3.25-3.25M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Get APK</span>
         </a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero with Vibrant Bengaluru Explore Screenshot + Floating Doodle Callouts -->
     <section class="hero">
-      <div class="container hero-layout">
-        <div class="hero-animate">
-          <div class="corridor-indicator">
-            <span class="corridor-bars" aria-hidden="true">
-              <span style="background-color: var(--line-purple);"></span>
-              <span style="background-color: var(--line-green);"></span>
-              <span style="background-color: var(--line-yellow);"></span>
-              <span style="background-color: var(--line-pink);"></span>
-            </span>
-            <span>Bengaluru Metro · Purple, Green, Yellow &amp; Pink</span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy-col">
+          <div class="hero-eyebrow">
+            <svg width="24" height="17" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+              <path d="M4 16.5c0-5 1.2-10 4.5-11.5h15c3.3 1.5 4.5 6.5 4.5 11.5H4z" stroke="#17171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 10.5h5v3.5h-5zM17.5 10.5h5v3.5h-5z" stroke="#17171A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 20c9-1 19 1 28-.4" stroke="#009933" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <span>Namma Metro for Android</span>
           </div>
 
-          <h1 class="hero-title">Bengaluru by metro, made effortless.</h1>
+          <h1 class="hero-title">
+            Ride all four lines.<br>
+            Love every
+            <span class="hero-title-accent">
+              stop.
+              <svg class="hero-swoosh" viewBox="0 0 160 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 10C44 3.5 108 3 157 9.5" stroke="#7B2D8E" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M18 14C62 10 112 9.5 148 13" stroke="#009933" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
 
-          <p class="hero-lead">
-            Navigate 88 active Namma Metro stations, compare token and Smart Card fares, and discover cafes, parks, and landmarks within walking distance of every gate.
+          <p class="hero-sub">
+            An offline-ready vector metro map, instant BMRCL fare calculator, and walkable cafés, bookstores, and parks outside 88 stations.
           </p>
 
-          <div class="hero-actions">
+          <div class="hero-cta-wrap">
             <a
-              class="btn-primary"
+              class="btn-sketch"
               href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk"
               download="BengaluruMetroDiscovery.apk"
             >
               <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 3v9.5m0 0l-3.75-3.75M10 12.5l3.75-3.75M3.5 16.5h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 3v9.5m0 0l-3.75-3.75M10 12.5l3.75-3.75M3.5 16.5h13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <span>Download for Android</span>
             </a>
 
-            <a class="link-subtle" href="#capabilities">
-              <span>Explore features</span>
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 3.5v9m0 0L4.5 9M8 12.5L11.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <span class="doodle-arrow-note">
+              <svg width="26" height="18" viewBox="0 0 30 20" fill="none" aria-hidden="true">
+                <path d="M28 5C20 1 11 4 4 12m0 0l1.5-5M4 12l5.2.5" stroke="#17171A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </a>
+              <span>1-tap direct APK</span>
+            </span>
           </div>
 
-          <p class="hero-footnote">
-            17.6 MB signed Android package · Android 8.0 or later · Works offline
-          </p>
+          <p class="hero-note">Signed Release v1.1.0 · Android 8.0+ · Offline ready</p>
         </div>
 
-        <div class="hero-animate-delay">
-          <div class="stage">
-            <figure class="phone-bevel phone-bevel--hero">
+        <div class="hero-showcase">
+          <div class="hero-halo">
+            <div class="doodle-callout callout--top-left" aria-hidden="true">
+              <span class="callout-dot" style="background-color: var(--line-purple);"></span>
+              <span>88 active stops</span>
+            </div>
+
+            <div class="doodle-callout callout--mid-right" aria-hidden="true">
+              <span class="callout-dot" style="background-color: var(--line-green);"></span>
+              <span>₹10 – ₹90 fares</span>
+            </div>
+
+            <div class="doodle-callout callout--bottom-left" aria-hidden="true">
+              <span class="callout-dot" style="background-color: var(--line-yellow);"></span>
+              <span>Works underground</span>
+            </div>
+
+            <svg class="doodle-float doodle-spark-tr" width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 3l3 10.5L32 16.5l-10 3.8L18.5 32l-3.5-11.2L4 17l10.6-3.4L18 3z" stroke="#17171A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <svg class="doodle-float doodle-loop-br" width="36" height="32" viewBox="0 0 42 36" fill="none" aria-hidden="true">
+              <path d="M4 18L36 5 24 31l-4.5-9.5L4 18zm15.5 3.5L35 6" stroke="#17171A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <figure class="device device--hero">
               <img
-                id="hero-map-screen"
-                src="./assets/screen-map-light.jpg"
+                src="./assets/screen-explore.jpg"
                 width="717"
                 height="1600"
-                alt="Namma Metro Discovery Android map displaying Purple, Green, Yellow, and Pink corridors across Bengaluru with Majestic, Indiranagar, and Mahatma Gandhi Road quick stops."
+                alt="Namma Metro Discovery Explore screen featuring Blossom Book House, Indian Coffee House, Food & Kaapi, and Half-Day Metro Walks near Mahatma Gandhi Road."
                 fetchpriority="high"
               >
             </figure>
-
-            <div class="theme-switch" role="group" aria-label="Map appearance preview">
-              <button type="button" id="btn-map-light" aria-pressed="true">Day map</button>
-              <button type="button" id="btn-map-dark" aria-pressed="false">Night map</button>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 1: Explore Nearby & Exit Gates -->
-    <section class="chapter" id="capabilities">
-      <div class="container split split--wide-media mobile-text-first" data-reveal>
-        <div class="media-col dual-stage">
-          <figure class="phone-bevel">
-            <img
-              src="./assets/screen-station.jpg"
-              width="717"
-              height="1600"
-              alt="Indiranagar station sheet showing Kannada title, exit gates button, 3 km filter, and walking distances to nearby places."
-              loading="lazy"
-            >
-          </figure>
-          <figure class="phone-bevel phone-secondary">
-            <img
-              src="./assets/screen-place.jpg"
-              width="717"
-              height="1600"
-              alt="Place detail card for Starbucks near Mahatma Gandhi Road Metro showing live Open status, 119 m walk distance, and Exits A through D."
-              loading="lazy"
-            >
-          </figure>
-        </div>
-
-        <div class="text-col">
-          <span class="chapter-label">Station Surroundings</span>
-          <h2 class="chapter-heading">Know the right exit before the doors open.</h2>
-          <p class="chapter-copy">
-            Select any station to browse cafes, restaurants, parks, bookshops, and offices nearby—filtered from a quick 500 m stroll out to 5.2 km, or narrowed down to places open right now.
-          </p>
-          <p class="chapter-copy">
-            Even if a spot sits within another station’s wider catchment, tapping it automatically resolves the closest active metro station and lists the exact gate exits to leave by.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 2: Route Planning & Fares -->
-    <section class="chapter chapter--warm" id="routing">
-      <div class="container split" data-reveal>
-        <div class="text-col">
-          <span class="chapter-label">Route Planning</span>
-          <h2 class="chapter-heading">Fewer changes, clear fares upfront.</h2>
-          <p class="chapter-copy">
-            Find the shortest Namma Metro path across interchanges at Majestic, Rashtreeya Vidyalaya Road, and Jayadeva Hospital—with direction terminuses, stop counts, and BMRCL token versus Smart Card fares calculated before you enter the concourse.
-          </p>
-
-          <dl class="route-highlights">
-            <div>
-              <dt>Token Fares</dt>
-              <dd>₹10 – ₹90</dd>
-            </div>
-            <div>
-              <dt>Smart Card</dt>
-              <dd>Automatic discount</dd>
-            </div>
-            <div>
-              <dt>Service Hours</dt>
-              <dd>Peak &amp; off-peak headways</dd>
-            </div>
-          </dl>
-
-          <ul class="corridor-list" aria-label="Operational Bengaluru Metro corridors">
-            <li>
-              <span class="corridor-name">
-                <span class="line-swatch" style="background-color: var(--line-purple);" aria-hidden="true"></span>
-                <span>Purple Line</span>
-              </span>
-              <span class="corridor-route">Challaghatta ↔ Whitefield</span>
-            </li>
-            <li>
-              <span class="corridor-name">
-                <span class="line-swatch" style="background-color: var(--line-green);" aria-hidden="true"></span>
-                <span>Green Line</span>
-              </span>
-              <span class="corridor-route">Madavara ↔ Silk Institute</span>
-            </li>
-            <li>
-              <span class="corridor-name">
-                <span class="line-swatch" style="background-color: var(--line-yellow);" aria-hidden="true"></span>
-                <span>Yellow Line</span>
-              </span>
-              <span class="corridor-route">RV Road ↔ Bommasandra</span>
-            </li>
-            <li>
-              <span class="corridor-name">
-                <span class="line-swatch" style="background-color: var(--line-pink);" aria-hidden="true"></span>
-                <span>Pink Line</span>
-              </span>
-              <span class="corridor-route">Kalena Agrahara ↔ S.G. Palya</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="media-col stage">
-          <figure class="phone-bevel">
-            <img
-              src="./assets/screen-directions.jpg"
-              width="717"
-              height="1600"
-              alt="Directions route from Mahatma Gandhi Road to Banashankari showing 32 min, 12 stops, 1 interchange at Majestic, ₹60 token and ₹54 card fare."
-              loading="lazy"
-            >
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 3: Neighbourhood Discovery -->
-    <section class="chapter">
-      <div class="container split mobile-text-first" data-reveal>
-        <div class="media-col stage">
-          <figure class="phone-bevel">
-            <img
-              src="./assets/screen-explore.jpg"
-              width="717"
-              height="1600"
-              alt="Explore tab showcasing Blossom Book House and Indian Coffee House near Mahatma Gandhi Road alongside Half-Day Metro Walks."
-              loading="lazy"
-            >
-          </figure>
-        </div>
-
-        <div class="text-col">
-          <span class="chapter-label">City Exploration</span>
-          <h2 class="chapter-heading">Worth getting off the train for.</h2>
-          <p class="chapter-copy">
-            Beyond point-to-point commuting, Explore brings together neighbourhoods, heritage landmarks, independent bookstores, and multi-stop half-day metro walks built around real walking times from your closest stop.
-          </p>
-
-          <ul class="walk-list">
-            <li>
-              <strong>Curated Metro Walks</strong>
-              <span>Multi-stop routes like Church Street &amp; MG Road or Lalbagh &amp; Basavanagudi loops with transit links built in.</span>
-            </li>
-            <li>
-              <strong>Instant Local Search</strong>
-              <span>Find places and stations in English or Kannada with live distance from your current GPS position.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 4: Offline Experience & Saved Commutes -->
-    <section class="chapter chapter--warm">
-      <div class="container split" data-reveal>
-        <div class="text-col">
-          <span class="chapter-label">Offline &amp; Daily Routine</span>
-          <h2 class="chapter-heading">Dependable even underground without signal.</h2>
-          <p class="chapter-copy">
-            Pin your Home and Work stations for one-tap commute planning directly from the map dock, save favourite places locally, and keep navigating stations and exits underground—when live map tiles cannot load, the app switches seamlessly to its built-in schematic canvas.
-          </p>
-        </div>
-
-        <div class="media-col stage">
-          <figure class="phone-bevel phone-bevel--compact">
-            <img
-              src="./assets/screen-saved.jpg"
-              width="717"
-              height="1600"
-              alt="Saved tab showing offline Bengaluru pocket guide, Church Street starter collection, and quick-pin metro hubs."
-              loading="lazy"
-            >
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="process" id="how-it-works">
-      <div class="container" data-reveal>
-        <div class="process-intro">
-          <span class="chapter-label">How it works</span>
-          <h2 class="chapter-heading">Three steps from station to street.</h2>
-        </div>
-
-        <ol class="process-grid">
-          <li class="process-step">
-            <span class="process-index">01</span>
-            <h3>Orient on the map</h3>
-            <p>
-              Tap any station along the four active lines or search in English or Kannada to center on your part of Bengaluru.
-            </p>
-          </li>
-          <li class="process-step">
-            <span class="process-index">02</span>
-            <h3>Plan fares &amp; filters</h3>
-            <p>
-              Compare token and Smart Card fares across interchanges, or filter station surroundings by Open Now and walking radius.
-            </p>
-          </li>
-          <li class="process-step">
-            <span class="process-index">03</span>
-            <h3>Exit on the right side</h3>
-            <p>
-              Check exact platform directions and gate exits before stepping off, then open street walking directions in one tap.
-            </p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Direct Download -->
-    <section class="download-band" id="download">
-      <div class="container download-layout" data-reveal>
+    <!-- Unified Interactive Product Explorer -->
+    <section class="explorer" id="overview">
+      <div class="wrap explorer-grid">
         <div>
-          <span class="chapter-label">Android Release · v1.1.0</span>
-          <h2 class="chapter-heading">Ready for your next ride.</h2>
-          <p class="chapter-copy">
-            Direct signed Android installer with zero middleman redirects. Tap below to save Namma Metro Discovery straight to your phone.
-          </p>
+          <span class="doodle-kicker">
+            <svg width="20" height="16" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+              <path d="M3 12c4-7 14-7 18 0" stroke="#7B2D8E" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="2.2" fill="#009933"/>
+            </svg>
+            <span>Tap through the screens</span>
+          </span>
+          <h2 class="section-heading">Built around how Bengaluru actually rides.</h2>
 
-          <div class="hero-actions" style="margin-top: 1.75rem;">
-            <a
-              class="btn-primary"
-              href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk"
-              download="BengaluruMetroDiscovery.apk"
-            >
-              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 3v9.5m0 0l-3.75-3.75M10 12.5l3.75-3.75M3.5 16.5h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Download APK · 17.6 MB</span>
-            </a>
+          <div class="feature-tabs" role="tablist" aria-label="Application screens">
+            <button type="button" class="feature-tab" role="tab" aria-selected="true" data-screen="map" style="--tab-accent: var(--line-purple);">
+              <span class="tab-accent-bar" aria-hidden="true"></span>
+              <span class="tab-content">
+                <span class="feature-tab-title">
+                  <span>Four-line map &amp; underground offline mode</span>
+                  <span class="feature-tab-arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="feature-tab-body">
+                  Follow curved tracks across Purple, Green, Yellow, and Pink corridors. When cellular reception drops underground, the map switches cleanly to its built-in offline schematic canvas.
+                </span>
+              </span>
+            </button>
 
-            <a
-              class="link-subtle"
-              href="https://github.com/Satishhhh989/namma-metro-app/releases/latest"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Release notes</span>
-            </a>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-screen="exits" style="--tab-accent: var(--line-green);">
+              <span class="tab-accent-bar" aria-hidden="true"></span>
+              <span class="tab-content">
+                <span class="feature-tab-title">
+                  <span>Closest station lookup &amp; gate exits</span>
+                  <span class="feature-tab-arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="feature-tab-body">
+                  Browse spots up to 5.2 km away filtered by Open Now hours. Tapping any place resolves the closest active station and lists Exits A through D.
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-screen="routes" style="--tab-accent: var(--line-yellow);">
+              <span class="tab-accent-bar" aria-hidden="true"></span>
+              <span class="tab-content">
+                <span class="feature-tab-title">
+                  <span>Interchanges &amp; BMRCL fares</span>
+                  <span class="feature-tab-arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="feature-tab-body">
+                  Compare travel times, stops, transfers across Majestic, RV Road, or Jayadeva Hospital, and exact ₹10–₹90 token versus Smart Card fares.
+                </span>
+              </span>
+            </button>
+
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-screen="saved" style="--tab-accent: var(--line-pink);">
+              <span class="tab-accent-bar" aria-hidden="true"></span>
+              <span class="tab-content">
+                <span class="feature-tab-title">
+                  <span>Saved commutes &amp; pocket guides</span>
+                  <span class="feature-tab-arrow" aria-hidden="true">→</span>
+                </span>
+                <span class="feature-tab-body">
+                  Pin Home and Work stations for one-tap morning routes, save stations and places offline, and quick-pin major interchanges.
+                </span>
+              </span>
+            </button>
           </div>
         </div>
 
-        <aside class="install-notes" aria-label="Android APK installation guide">
-          <h3>Installing on Android</h3>
-          <ol class="install-steps">
-            <li>Tap <strong>Download APK</strong> above to download <code>BengaluruMetroDiscovery.apk</code> directly.</li>
-            <li>Open the file from your Chrome download notification or phone <strong>Downloads</strong> folder.</li>
-            <li>If prompted, allow Chrome to <strong>Install unknown apps</strong> once, then tap <strong>Install</strong>.</li>
-          </ol>
+        <div class="explorer-stage">
+          <figure class="device device--explorer">
+            <img
+              id="explorer-img"
+              src="./assets/screen-map-light.jpg"
+              width="717"
+              height="1600"
+              alt="Namma Metro Discovery live vector map view."
+              loading="lazy"
+            >
+          </figure>
 
-          <div class="checksum-row">
-            <span>Android 8.0+ (arm64-v8a) · SHA-256 50debfa9…13ec33</span>
-            <button type="button" class="copy-btn" id="copy-sha">Copy SHA-256</button>
+          <div class="map-mode-switch" id="map-mode-switch" role="group" aria-label="Map theme">
+            <button type="button" id="mode-day" aria-pressed="true">Day map</button>
+            <button type="button" id="mode-night" aria-pressed="false">Night map</button>
           </div>
-        </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentic Bengaluru Photography -->
+    <section class="mosaic-section" id="explore">
+      <div class="wrap">
+        <div class="mosaic-header">
+          <div>
+            <span class="doodle-kicker">
+              <svg width="20" height="18" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                <path d="M5 10h10v5a5 5 0 01-10 0v-5zm10 1h2.5a2 2 0 010 4H15M8 4c0 1.5 1.5 2 1 3.5M12 4c0 1.5 1.5 2 1 3.5" stroke="#17171A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Step outside the station</span>
+            </span>
+            <h2 class="section-heading" style="margin-bottom: 0;">Outside the turnstiles.</h2>
+          </div>
+          <p class="mosaic-sub">
+            From Cubbon Park and Vidhana Soudha to Church Street bookshops and Indiranagar filter coffee.
+          </p>
+        </div>
+
+        <div class="mosaic-grid">
+          <figure class="photo-tile">
+            <img src="./assets/photo-metro.jpg" width="723" height="1200" alt="Namma Metro train moving along an elevated corridor in Bengaluru." loading="lazy">
+            <figcaption class="photo-caption">
+              <strong>Namma Metro</strong>
+              <span>88 operational stations</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-tile">
+            <img src="./assets/photo-vidhana.jpg" width="1200" height="803" alt="Vidhana Soudha surrounded by trees along the Purple Line." loading="lazy">
+            <figcaption class="photo-caption">
+              <strong>Vidhana Soudha</strong>
+              <span>Purple Line · Underground</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-tile">
+            <img src="./assets/photo-church.jpg" width="1200" height="900" alt="Tree-lined Church Street steps from Mahatma Gandhi Road Metro." loading="lazy">
+            <figcaption class="photo-caption">
+              <strong>Church Street</strong>
+              <span>M.G. Road · Exits C &amp; D</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-tile">
+            <img src="./assets/photo-coffee.jpg" width="1200" height="799" alt="Specialty pour-over coffee near Indiranagar Metro." loading="lazy">
+            <figcaption class="photo-caption">
+              <strong>100ft Road &amp; Cafes</strong>
+              <span>Indiranagar · 2 min walk</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swiss-Transit Corridor Directory -->
+    <section class="corridors-section" id="corridors">
+      <div class="wrap">
+        <h2 class="section-heading">All four lines, ready offline.</h2>
+
+        <div class="timetable">
+          <div class="timetable-row">
+            <span class="line-badge">
+              <span class="line-tick" style="background-color: var(--line-purple);" aria-hidden="true"></span>
+              <span>Purple Line</span>
+            </span>
+            <span>Challaghatta ↔ Whitefield</span>
+            <span class="timetable-stops">37 stops</span>
+            <span class="timetable-hubs">Majestic · M.G. Road · Indiranagar</span>
+          </div>
+
+          <div class="timetable-row">
+            <span class="line-badge">
+              <span class="line-tick" style="background-color: var(--line-green);" aria-hidden="true"></span>
+              <span>Green Line</span>
+            </span>
+            <span>Madavara ↔ Silk Institute</span>
+            <span class="timetable-stops">32 stops</span>
+            <span class="timetable-hubs">Yeshwanthpur · Majestic · RV Road</span>
+          </div>
+
+          <div class="timetable-row">
+            <span class="line-badge">
+              <span class="line-tick" style="background-color: var(--line-yellow);" aria-hidden="true"></span>
+              <span>Yellow Line</span>
+            </span>
+            <span>RV Road ↔ Bommasandra</span>
+            <span class="timetable-stops">16 stops</span>
+            <span class="timetable-hubs">Jayadeva Hospital · Silk Board · Electronic City</span>
+          </div>
+
+          <div class="timetable-row">
+            <span class="line-badge">
+              <span class="line-tick" style="background-color: var(--line-pink);" aria-hidden="true"></span>
+              <span>Pink Line</span>
+            </span>
+            <span>Kalena Agrahara ↔ S.G. Palya</span>
+            <span class="timetable-stops">6 stops</span>
+            <span class="timetable-hubs">Bannerghatta Rd · Jayadeva Hospital</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-bar">
-      <span>Namma Metro Discovery — Bengaluru transit &amp; city companion</span>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="https://github.com/Satishhhh989/namma-metro-app/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk" download="BengaluruMetroDiscovery.apk">Direct APK</a>
-      </nav>
+  <footer class="download-band" id="download">
+    <div class="wrap">
+      <div class="download-top">
+        <div>
+          <h2 class="download-title">Carry Bengaluru’s metro offline.</h2>
+          <p class="download-lead">
+            Free, private, and built natively for Android. Install in one tap with no sign-up required.
+          </p>
+        </div>
+
+        <div class="download-actions">
+          <a
+            class="btn-sketch btn-sketch--light"
+            href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk"
+            download="BengaluruMetroDiscovery.apk"
+          >
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 3v9.5m0 0l-3.75-3.75M10 12.5l3.75-3.75M3.5 16.5h13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download APK · v1.1.0</span>
+          </a>
+
+          <details class="install-disclosure">
+            <summary>
+              <span>Android install guide &amp; verification</span>
+              <span>+</span>
+            </summary>
+            <ol>
+              <li>Tap Download APK to save <code>BengaluruMetroDiscovery.apk</code> directly to your phone.</li>
+              <li>Open the file from your browser notification or Downloads folder.</li>
+              <li>Allow Chrome to install unknown apps if prompted, then tap Install.</li>
+            </ol>
+            <div class="checksum-line">
+              <span>18.4 MB (17.6 MiB) · Android 8.0+ · SHA-256 50debfa9…13ec33</span>
+              <button type="button" class="copy-btn" id="copy-sha">Copy SHA-256</button>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>Namma Metro Discovery — Bengaluru</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#overview">Screens</a>
+          <a href="#corridors">Corridors</a>
+          <a href="https://github.com/Satishhhh989/namma-metro-app/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk" download="BengaluruMetroDiscovery.apk">Direct APK</a>
+        </nav>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      const heroImg = document.getElementById("hero-map-screen");
-      const btnLight = document.getElementById("btn-map-light");
-      const btnDark = document.getElementById("btn-map-dark");
-
-      function setMapAppearance(mode) {
-        if (!heroImg || !btnLight || !btnDark) return;
-        const isDark = mode === "dark";
-        const nextSrc = isDark ? "./assets/screen-map-dark.jpg" : "./assets/screen-map-light.jpg";
-        if (heroImg.getAttribute("src") !== nextSrc) {
-          heroImg.style.opacity = "0.35";
-          heroImg.src = nextSrc;
-          heroImg.onload = function () {
-            heroImg.style.opacity = "1";
-          };
+      const screens = {
+        map: {
+          src: "./assets/screen-map-light.jpg",
+          alt: "Namma Metro Discovery live vector map view.",
+          showMapSwitch: true
+        },
+        exits: {
+          src: "./assets/screen-station.jpg",
+          alt: "Indiranagar station sheet showing Kannada title, exit gates button, 3 km filter, and walking distances.",
+          showMapSwitch: false
+        },
+        routes: {
+          src: "./assets/screen-directions.jpg",
+          alt: "Directions from Mahatma Gandhi Road to Banashankari with stop count and fare.",
+          showMapSwitch: false
+        },
+        saved: {
+          src: "./assets/screen-saved.jpg",
+          alt: "Saved tab showing Bengaluru pocket guide, starter collection, and quick-pin metro hubs.",
+          showMapSwitch: false
         }
-        btnLight.setAttribute("aria-pressed", isDark ? "false" : "true");
-        btnDark.setAttribute("aria-pressed", isDark ? "true" : "false");
+      };
+
+      let mapMode = "day";
+      const tabs = document.querySelectorAll(".feature-tab");
+      const explorerImg = document.getElementById("explorer-img");
+      const mapSwitch = document.getElementById("map-mode-switch");
+      const btnDay = document.getElementById("mode-day");
+      const btnNight = document.getElementById("mode-night");
+
+      function swapExplorerSrc(nextSrc, nextAlt) {
+        if (!explorerImg) return;
+        explorerImg.style.opacity = "0.4";
+        explorerImg.src = nextSrc;
+        explorerImg.alt = nextAlt;
+        explorerImg.onload = function () {
+          explorerImg.style.opacity = "1";
+        };
       }
 
-      if (btnLight && btnDark) {
-        btnLight.addEventListener("click", function () { setMapAppearance("light"); });
-        btnDark.addEventListener("click", function () { setMapAppearance("dark"); });
+      function updateMapImage() {
+        if (!explorerImg) return;
+        const src = mapMode === "night"
+          ? "./assets/screen-map-dark.jpg"
+          : "./assets/screen-map-light.jpg";
+        swapExplorerSrc(src, screens.map.alt);
+        if (btnDay && btnNight) {
+          btnDay.setAttribute("aria-pressed", mapMode === "day" ? "true" : "false");
+          btnNight.setAttribute("aria-pressed", mapMode === "night" ? "true" : "false");
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const key = tab.getAttribute("data-screen");
+          const item = screens[key];
+          if (!item || !explorerImg) return;
+
+          tabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+
+          if (key === "map") {
+            updateMapImage();
+          } else {
+            swapExplorerSrc(item.src, item.alt);
+          }
+
+          if (mapSwitch) {
+            mapSwitch.hidden = !item.showMapSwitch;
+          }
+        });
+      });
+
+      if (btnDay && btnNight) {
+        btnDay.addEventListener("click", function () {
+          mapMode = "day";
+          updateMapImage();
+        });
+        btnNight.addEventListener("click", function () {
+          mapMode = "night";
+          updateMapImage();
+        });
       }
 
       const copyBtn = document.getElementById("copy-sha");
@@ -1205,25 +1430,6 @@
               copyBtn.textContent = "Copy SHA-256";
             }, 1800);
           }).catch(function () {});
-        });
-      }
-
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const reveals = document.querySelectorAll("[data-reveal]");
-      if (!reducedMotion && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-        reveals.forEach(function (el) {
-          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
-            el.classList.add("will-reveal");
-            observer.observe(el);
-          }
         });
       }
     })();
