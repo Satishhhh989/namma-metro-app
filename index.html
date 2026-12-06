@@ -193,10 +193,23 @@
       }
 
       @media (max-width: 900px) {
+        .hero {
+          padding-block: 1.5rem 2.25rem;
+        }
         .hero-grid {
           grid-template-columns: 1fr;
-          gap: 2.75rem;
+          gap: 1.5rem;
           text-align: center;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .site-header {
+          top: 8px;
+          padding-inline: 0.75rem;
+        }
+        .nav-capsule {
+          padding: 0.44rem 0.48rem 0.44rem 0.95rem;
         }
       }
 
@@ -216,8 +229,8 @@
 
       @media (max-width: 860px) {
         .explorer-grid {
-          grid-template-columns: 1fr;
-          gap: 2.25rem;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 1.5rem;
         }
       }
 
@@ -240,9 +253,19 @@
         }
       }
 
-      @media (max-width: 520px) {
+      @media (max-width: 600px) {
         .mosaic-grid {
-          grid-template-columns: 1fr;
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 0.9rem;
+          margin-top: 1.5rem;
+          padding-bottom: 0.5rem;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .mosaic-grid::-webkit-scrollbar {
+          display: none;
         }
       }
 
@@ -291,17 +314,27 @@
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
+        gap: 0.55rem;
         text-decoration: none;
         font-family: var(--font-doodle);
         font-weight: 700;
         font-size: 0.96rem;
         letter-spacing: -0.02em;
+        white-space: nowrap;
       }
 
       .brand-muted {
         font-weight: 500;
         color: var(--ink-secondary);
+      }
+
+      @media (max-width: 440px) {
+        .brand {
+          font-size: 0.9rem;
+        }
+        .brand-muted {
+          display: none;
+        }
       }
 
       .nav-links a {
@@ -318,7 +351,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        padding: 0.5rem 1.05rem;
+        padding: 0.48rem 1rem;
         border-radius: 999px;
         background-color: var(--ink);
         color: var(--bg);
@@ -327,6 +360,8 @@
         font-size: 0.84rem;
         font-weight: 600;
         min-block-size: 36px;
+        white-space: nowrap;
+        flex-shrink: 0;
         transition: transform 0.15s ease, opacity 0.15s ease;
       }
 
@@ -339,28 +374,13 @@
       }
 
       /* Expressive Hero Typography */
-      .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        margin-bottom: 1.1rem;
-        padding: 0.35rem 0.85rem 0.35rem 0.65rem;
-        border-radius: 999px;
-        background-color: var(--surface);
-        border: 1px solid var(--hairline);
-        font-family: var(--font-doodle);
-        font-weight: 600;
-        font-size: 0.86rem;
-        color: var(--ink-secondary);
-      }
-
       .hero-title {
         font-family: var(--font-doodle);
         font-weight: 700;
-        font-size: clamp(2.45rem, 4.6vw, 3.85rem);
+        font-size: clamp(2.2rem, 4.6vw, 3.85rem);
         line-height: 1.09;
         letter-spacing: -0.025em;
-        margin-bottom: 1.2rem;
+        margin-bottom: 1.1rem;
         color: var(--ink);
       }
 
@@ -455,6 +475,25 @@
         font-size: 0.88rem;
         font-weight: 600;
         color: var(--ink-secondary);
+      }
+
+      @media (max-width: 900px) {
+        .doodle-arrow-note {
+          display: none;
+        }
+        .hero-sub {
+          margin-bottom: 1.35rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .btn-sketch {
+          width: 100%;
+          justify-content: center;
+        }
+        .hero-cta-wrap {
+          width: 100%;
+        }
       }
 
       .hero-note {
@@ -565,12 +604,18 @@
       }
 
       @media (max-width: 560px) {
+        .hero-showcase {
+          padding-block: 0.25rem 0.5rem;
+        }
+        .hero-halo {
+          padding-block: 0.25rem;
+        }
         .doodle-callout,
         .doodle-float {
           display: none;
         }
         .device--hero {
-          width: min(100%, 242px);
+          width: min(74vw, 224px);
         }
       }
 
@@ -695,6 +740,61 @@
         gap: 1.15rem;
       }
 
+      .mobile-tab-desc {
+        display: none;
+      }
+
+      @media (max-width: 860px) {
+        .explorer-grid {
+          gap: 1.5rem;
+        }
+        .feature-tabs {
+          display: flex;
+          overflow-x: auto;
+          gap: 0.5rem;
+          padding-bottom: 0.25rem;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .feature-tabs::-webkit-scrollbar {
+          display: none;
+        }
+        .feature-tab {
+          flex: 0 0 auto;
+          width: auto;
+          padding: 0.52rem 0.95rem;
+          border-radius: 999px;
+          border: 1.5px solid var(--hairline-strong);
+          background-color: var(--surface);
+        }
+        .feature-tab[aria-selected="true"] {
+          background-color: var(--ink);
+          border-color: var(--ink);
+        }
+        .feature-tab[aria-selected="true"] .feature-tab-title {
+          color: var(--bg);
+        }
+        .feature-tab-title {
+          font-size: 0.84rem;
+          white-space: nowrap;
+        }
+        .tab-accent-bar,
+        .feature-tab-arrow,
+        .feature-tab-body {
+          display: none !important;
+        }
+        .mobile-tab-desc {
+          display: block;
+          margin-top: 0.85rem;
+          font-size: 0.92rem;
+          color: var(--ink-secondary);
+          line-height: 1.58;
+        }
+        .device--explorer {
+          width: min(72vw, 232px);
+        }
+      }
+
       .device--explorer {
         width: min(100%, 262px);
       }
@@ -741,6 +841,21 @@
         gap: 1rem 2rem;
       }
 
+      @media (max-width: 600px) {
+        .mosaic-section {
+          padding-block: 2.75rem;
+        }
+        .explorer {
+          padding-block: 2.75rem;
+        }
+        .corridors-section {
+          padding-block: 2.75rem;
+        }
+        .download-band {
+          padding-block: 3rem 2rem;
+        }
+      }
+
       .mosaic-sub {
         color: var(--ink-secondary);
         max-width: 38ch;
@@ -756,9 +871,11 @@
         box-shadow: 0 14px 32px -18px rgba(23, 23, 26, 0.25);
       }
 
-      @media (max-width: 520px) {
+      @media (max-width: 600px) {
         .photo-tile {
-          aspect-ratio: 16 / 10;
+          flex: 0 0 74%;
+          scroll-snap-align: start;
+          aspect-ratio: 4 / 5;
         }
       }
 
@@ -1002,15 +1119,6 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy-col">
-          <div class="hero-eyebrow">
-            <svg width="24" height="17" viewBox="0 0 32 24" fill="none" aria-hidden="true">
-              <path d="M4 16.5c0-5 1.2-10 4.5-11.5h15c3.3 1.5 4.5 6.5 4.5 11.5H4z" stroke="#17171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M8.5 10.5h5v3.5h-5zM17.5 10.5h5v3.5h-5z" stroke="#17171A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 20c9-1 19 1 28-.4" stroke="#009933" stroke-width="2.3" stroke-linecap="round"/>
-            </svg>
-            <span>Namma Metro for Android</span>
-          </div>
-
           <h1 class="hero-title">
             Ride all four lines.<br>
             Love every
@@ -1155,6 +1263,10 @@
               </span>
             </button>
           </div>
+
+          <p class="mobile-tab-desc" id="mobile-tab-desc">
+            Follow curved tracks across Purple, Green, Yellow, and Pink corridors. When cellular reception drops underground, the map switches cleanly to its built-in offline schematic canvas.
+          </p>
         </div>
 
         <div class="explorer-stage">
@@ -1401,6 +1513,12 @@
             updateMapImage();
           } else {
             swapExplorerSrc(item.src, item.alt);
+          }
+
+          const mobileDesc = document.getElementById("mobile-tab-desc");
+          const bodyEl = tab.querySelector(".feature-tab-body");
+          if (mobileDesc && bodyEl) {
+            mobileDesc.textContent = bodyEl.textContent.trim();
           }
 
           if (mapSwitch) {
