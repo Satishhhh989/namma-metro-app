@@ -6,6 +6,9 @@
   <meta name="color-scheme" content="light">
   <title>Namma Metro Discovery — Bengaluru Transit &amp; Neighbourhood Guide</title>
   <meta name="description" content="Explore all 88 active Namma Metro stations across Purple, Green, Yellow, and Pink lines, check official BMRCL token and Smart Card fares offline, and find exits and walkable spots outside every gate.">
+  <meta property="og:title" content="Namma Metro Discovery — Bengaluru Transit &amp; Neighbourhood Guide">
+  <meta property="og:description" content="Offline vector metro maps across 88 Bengaluru stations, BMRCL Token vs Smart Card fares, and mapped exit gates to nearby cafés, parks, and bookshops.">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#FCFBF8">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171A'/%3E%3Crect x='6' y='9' width='20' height='2.8' rx='1.4' fill='%237B2D8E'/%3E%3Crect x='6' y='14.6' width='20' height='2.8' rx='1.4' fill='%23009933'/%3E%3Crect x='6' y='20.2' width='13' height='2.8' rx='1.4' fill='%23D9A300'/%3E%3Ccircle cx='23.5' cy='21.6' r='2.2' fill='%23E91E63'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,9 +55,10 @@
       :root {
         /* Surfaces */
         --bg-warm: #FCFBF8;
-        --bg-cream: #F5EFE4;
+        --bg-cream: #F4EDE1;
         --surface: #FFFFFF;
-        --surface-ink: #18181B;
+        --surface-ink: #151518;
+        --surface-ink-2: #1E1E24;
 
         /* Ink hierarchy */
         --ink: #17171A;
@@ -70,30 +74,32 @@
 
         /* Namma Metro Lines */
         --purple: #7B2D8E;
-        --purple-tint: rgba(123, 45, 142, 0.10);
+        --purple-tint: rgba(123, 45, 142, 0.11);
         --green: #009933;
-        --green-tint: rgba(0, 153, 51, 0.10);
+        --green-tint: rgba(0, 153, 51, 0.11);
         --yellow: #D9A300;
-        --yellow-tint: rgba(217, 163, 0, 0.14);
+        --yellow-tint: rgba(217, 163, 0, 0.15);
         --pink: #E91E63;
-        --pink-tint: rgba(233, 30, 99, 0.10);
+        --pink-tint: rgba(233, 30, 99, 0.11);
 
         /* Type Families */
         --font-hand: "Shantell Sans", "Fredoka", "Plus Jakarta Sans", cursive, sans-serif;
         --font-round: "Fredoka", "Plus Jakarta Sans", sans-serif;
         --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-        /* Radii & Elevation */
+        /* Radii & Shadows */
         --r-sm: 14px;
         --r-md: 20px;
         --r-lg: 28px;
-        --r-xl: 32px;
+        --r-xl: 34px;
         --r-phone: 38px;
         --r-pill: 999px;
 
-        --shadow-phone: 0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 32px 64px -22px rgba(23, 23, 26, 0.28), 0 6px 14px rgba(23, 23, 26, 0.08);
+        --shadow-soft: 0 12px 36px -16px rgba(23, 23, 26, 0.12), 0 1px 4px rgba(23, 23, 26, 0.04);
+        --shadow-phone: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 34px 68px -22px rgba(23, 23, 26, 0.34), 0 8px 18px rgba(23, 23, 26, 0.09);
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
+        interpolate-size: allow-keywords;
         color-scheme: light;
         accent-color: var(--purple);
       }
@@ -119,6 +125,9 @@
       body {
         margin: 0;
         background-color: var(--bg-warm);
+        background-image:
+          radial-gradient(circle at 82% 14%, rgba(123, 45, 142, 0.055) 0%, transparent 42%),
+          radial-gradient(circle at 12% 38%, rgba(0, 153, 51, 0.045) 0%, transparent 38%);
         color: var(--ink);
         font-family: var(--font-sans);
         font-size: 16px;
@@ -173,6 +182,20 @@
         min-width: 0;
       }
 
+      /* Corridor Scroll Progress Thread */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 60;
+        background: linear-gradient(90deg, var(--purple) 0%, var(--green) 38%, var(--yellow) 72%, var(--pink) 100%);
+        transform-origin: left center;
+        transform: scaleX(0);
+        pointer-events: none;
+      }
+
       /* Floating Adaptive Header */
       .site-header {
         position: sticky;
@@ -192,9 +215,9 @@
         gap: 1rem;
         padding: 0.54rem 0.6rem 0.54rem 1.1rem;
         border-radius: var(--r-pill);
-        background-color: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        background-color: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
         border: 1px solid var(--hairline);
         box-shadow: 0 8px 24px -16px rgba(23, 23, 26, 0.14);
         transition: padding 0.25s var(--ease-out), box-shadow 0.25s ease, background-color 0.25s ease;
@@ -203,7 +226,7 @@
       .nav-capsule.is-compact {
         padding: 0.4rem 0.48rem 0.4rem 0.95rem;
         background-color: rgba(255, 255, 255, 0.95);
-        box-shadow: 0 14px 32px -16px rgba(23, 23, 26, 0.2);
+        box-shadow: 0 14px 32px -16px rgba(23, 23, 26, 0.22);
       }
 
       .nav-right {
@@ -238,20 +261,20 @@
 
       /* Slide 1: Hero */
       .hero {
-        padding-block: clamp(2rem, 4.2vw, 3.6rem) clamp(3rem, 5.5vw, 4.85rem);
+        padding-block: clamp(1.8rem, 4vw, 3.35rem) clamp(3rem, 5.4vw, 4.75rem);
         position: relative;
       }
 
       .hero-grid {
         display: grid;
         grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-        gap: clamp(2rem, 5vw, 4.25rem);
+        gap: clamp(2rem, 5vw, 4rem);
         align-items: center;
       }
 
       @media (max-width: 900px) {
         .hero {
-          padding-block: 1.5rem 2.75rem;
+          padding-block: 1.4rem 2.75rem;
         }
         .hero-grid {
           grid-template-columns: minmax(0, 1fr);
@@ -265,6 +288,7 @@
         border-top: 1px solid var(--hairline);
         border-bottom: 1px solid var(--hairline);
         padding-block: clamp(3.75rem, 6.2vw, 5.75rem);
+        position: relative;
       }
 
       /* Slide 3: Boarding Pass & Integrated Warm Footer */
@@ -406,7 +430,7 @@
         font-weight: 600;
         font-size: 0.96rem;
         border: 2px solid var(--ink);
-        box-shadow: 3.5px 3.5px 0 var(--purple);
+        box-shadow: 4px 4px 0 var(--purple);
         min-block-size: 48px;
         cursor: pointer;
         transition: transform 0.16s var(--ease-out), box-shadow 0.16s ease, background-color 0.16s ease;
@@ -414,23 +438,23 @@
 
       .btn-tactile:hover {
         transform: translate(-1.5px, -1.5px);
-        box-shadow: 5px 5px 0 var(--green);
+        box-shadow: 5.5px 5.5px 0 var(--green);
       }
 
       .btn-tactile:active {
         transform: translate(2px, 2px);
-        box-shadow: 1px 1px 0 var(--green);
+        box-shadow: 1.5px 1.5px 0 var(--green);
       }
 
       .btn-tactile--light {
         background-color: var(--ink-inverse);
         color: var(--ink);
         border-color: var(--ink-inverse);
-        box-shadow: 3.5px 3.5px 0 var(--yellow);
+        box-shadow: 4px 4px 0 var(--yellow);
       }
 
       .btn-tactile--light:hover {
-        box-shadow: 5px 5px 0 var(--pink);
+        box-shadow: 5.5px 5.5px 0 var(--pink);
       }
 
       .btn-ghost {
@@ -457,7 +481,58 @@
         transform: translateY(-1px);
       }
 
-      /* Typographic System */
+      /* Typographic System & Living Route Pill */
+      .route-ticker-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.32rem 0.78rem 0.32rem 0.52rem;
+        border-radius: var(--r-pill);
+        background-color: var(--surface);
+        border: 1px solid var(--hairline-strong);
+        box-shadow: 0 4px 14px -6px rgba(23, 23, 26, 0.1);
+        font-family: var(--font-round);
+        font-size: 0.81rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 1rem;
+        max-width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ticker-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--purple);
+        flex-shrink: 0;
+        transition: background-color 0.25s ease;
+      }
+
+      .ticker-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: opacity 0.22s ease;
+      }
+
+      .ticker-cycle-btn {
+        appearance: none;
+        border: none;
+        background: var(--bg-cream);
+        color: var(--ink-2);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.14rem 0.48rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .ticker-cycle-btn:hover {
+        color: var(--ink);
+      }
+
       .kicker {
         display: inline-flex;
         align-items: center;
@@ -466,7 +541,7 @@
         font-size: 0.84rem;
         font-weight: 500;
         color: var(--ink-2);
-        margin-bottom: 0.7rem;
+        margin-bottom: 0.65rem;
       }
 
       .kicker-dots {
@@ -485,8 +560,8 @@
       .hero-title {
         font-family: var(--font-hand);
         font-weight: 600;
-        font-size: clamp(2.15rem, 4.15vw, 3.45rem);
-        line-height: 1.12;
+        font-size: clamp(2.2rem, 4.3vw, 3.55rem);
+        line-height: 1.11;
         letter-spacing: -0.025em;
         max-width: 15.5ch;
         margin-bottom: 1.15rem;
@@ -523,11 +598,11 @@
       }
 
       .hero-facts {
-        margin-top: 1.35rem;
+        margin-top: 1.45rem;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.5rem 1.15rem;
+        gap: 0.55rem 1.25rem;
         font-size: 0.83rem;
         color: var(--ink-3);
         font-variant-numeric: tabular-nums;
@@ -546,21 +621,23 @@
         background-color: var(--green);
       }
 
-      /* Hero Dual Layered Phone Stage */
+      /* Hero 3D Layered Dual-Phone Stage with Animated Metro Tracks */
       .hero-stage {
         position: relative;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-        min-height: 495px;
+        min-height: 515px;
         padding-block: 0.5rem;
+        perspective: 1100px;
       }
 
       .hero-track-bg {
         position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
+        inset: -10px;
+        width: calc(100% + 20px);
+        height: calc(100% + 20px);
         pointer-events: none;
         z-index: 0;
       }
@@ -571,7 +648,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: min(100%, 415px);
+        width: min(100%, 425px);
+        transform-style: preserve-3d;
+        transition: transform 0.25s var(--ease-out);
       }
 
       .phone-frame {
@@ -581,6 +660,16 @@
         border-radius: var(--r-phone);
         box-shadow: var(--shadow-phone);
         position: relative;
+      }
+
+      .phone-frame::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border-radius: 31px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 32%);
+        pointer-events: none;
+        z-index: 4;
       }
 
       .phone-frame img {
@@ -593,18 +682,62 @@
       .hero-phone-front {
         position: relative;
         z-index: 3;
-        width: min(64%, 250px);
-        transform: rotate(-1.2deg);
+        width: min(63%, 252px);
+        transform: rotate(-1.5deg);
+        transition: transform 0.45s var(--ease-out), width 0.45s var(--ease-out), opacity 0.35s ease;
+        cursor: pointer;
       }
 
       .hero-phone-back {
         position: relative;
         z-index: 1;
-        width: min(56%, 218px);
-        margin-left: -48px;
+        width: min(55%, 218px);
+        margin-left: -46px;
         margin-top: 38px;
         transform: rotate(4.2deg);
-        opacity: 0.96;
+        opacity: 0.95;
+        transition: transform 0.45s var(--ease-out), width 0.45s var(--ease-out), opacity 0.35s ease;
+        cursor: pointer;
+      }
+
+      .hero-phones.is-swapped .hero-phone-front {
+        z-index: 1;
+        width: min(55%, 218px);
+        margin-top: 38px;
+        transform: rotate(-4.2deg) scale(0.95);
+        opacity: 0.94;
+      }
+
+      .hero-phones.is-swapped .hero-phone-back {
+        z-index: 3;
+        width: min(63%, 252px);
+        margin-top: 0;
+        transform: rotate(1.5deg) scale(1.03);
+        opacity: 1;
+      }
+
+      .hero-swap-hint {
+        position: relative;
+        z-index: 3;
+        margin-top: 0.95rem;
+        appearance: none;
+        border: 1px solid var(--hairline-strong);
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        color: var(--ink-2);
+        font-family: var(--font-round);
+        font-size: 0.77rem;
+        font-weight: 500;
+        padding: 0.28rem 0.78rem;
+        border-radius: var(--r-pill);
+        cursor: pointer;
+        transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-out);
+      }
+
+      .hero-swap-hint:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+        transform: translateY(-1px);
       }
 
       @media (max-width: 900px) {
@@ -620,7 +753,7 @@
           justify-content: center;
         }
         .hero-stage {
-          min-height: 410px;
+          min-height: 430px;
         }
         .hero-phones {
           width: min(100%, 340px);
@@ -662,14 +795,14 @@
         max-width: 20ch;
       }
 
-      /* Slide 2: Interactive App Walkthrough Theater */
+      /* Slide 2: Choreographed App Walkthrough Stage */
       .theater-head {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: flex-end;
         gap: 1.5rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.85rem;
       }
 
       .tablist-wrap {
@@ -737,35 +870,90 @@
         left: 18%;
         right: 18%;
         bottom: 4px;
-        border-block-end: 2.5px solid var(--purple);
+        border-block-end: 2.5px solid var(--accent-line, var(--purple));
         border-radius: 2px;
       }
 
       .theater-stage {
+        position: relative;
         background-color: var(--bg-warm);
         border: 1px solid var(--hairline);
         border-radius: var(--r-xl);
         padding: clamp(1.5rem, 3.5vw, 2.75rem);
         display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
         gap: clamp(1.75rem, 4vw, 3.5rem);
         align-items: center;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .theater-stage::before {
+        content: "";
+        position: absolute;
+        left: -6%;
+        top: -15%;
+        width: 56%;
+        height: 125%;
+        background: radial-gradient(circle at 45% 48%, var(--stage-glow, rgba(123, 45, 142, 0.12)) 0%, transparent 68%);
+        pointer-events: none;
+        transition: background 0.4s ease;
+      }
+
+      @media (max-width: 840px) {
+        .theater-stage::before {
+          left: -10%;
+          top: -6%;
+          width: 120%;
+          height: 55%;
+          background: radial-gradient(circle at 50% 42%, var(--stage-glow, rgba(123, 45, 142, 0.12)) 0%, transparent 70%);
+        }
       }
 
       .theater-phone-wrap {
+        position: relative;
+        z-index: 2;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1.1rem;
+        gap: 1.05rem;
       }
 
       .theater-phone {
         view-transition-name: theater-phone;
-        width: min(100%, 248px);
+        width: min(100%, 250px);
+        position: relative;
       }
 
       .theater-phone img {
-        transition: opacity 0.2s ease;
+        transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
+      }
+
+      /* Interactive Phone Screen Zone Spotlight Ring */
+      .screen-spotlight {
+        position: absolute;
+        inset: 7px;
+        border-radius: 31px;
+        pointer-events: none;
+        z-index: 5;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        overflow: hidden;
+      }
+
+      .screen-spotlight.is-on {
+        opacity: 1;
+      }
+
+      .spotlight-band {
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        border-radius: 16px;
+        border: 2px solid var(--accent-line, var(--purple));
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 0 999px rgba(23, 23, 26, 0.28);
+        transition: top 0.32s var(--ease-out), height 0.32s var(--ease-out);
       }
 
       .map-theme-switch {
@@ -796,7 +984,12 @@
         color: var(--ink-inverse);
       }
 
-      .theater-panel {
+      .theater-copy-wrap {
+        position: relative;
+        z-index: 2;
+      }
+
+      .theater-panel:not([hidden]) {
         view-transition-name: theater-copy;
       }
 
@@ -807,12 +1000,18 @@
       .panel-card {
         display: flex;
         flex-direction: column;
-        gap: 1.15rem;
+        gap: 1.05rem;
+      }
+
+      .panel-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
       }
 
       .panel-tag {
         display: inline-flex;
-        align-self: flex-start;
         align-items: center;
         gap: 0.45rem;
         padding: 0.28rem 0.78rem;
@@ -824,10 +1023,39 @@
         color: var(--purple);
       }
 
+      .step-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-round);
+        font-size: 0.78rem;
+        color: var(--ink-3);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .step-arrow {
+        appearance: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid var(--hairline-strong);
+        background-color: var(--surface);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .step-arrow:hover {
+        border-color: var(--ink);
+        transform: scale(1.06);
+      }
+
       .panel-title {
         font-family: var(--font-hand);
         font-weight: 600;
-        font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+        font-size: clamp(1.45rem, 2.5vw, 1.98rem);
         line-height: 1.2;
       }
 
@@ -841,19 +1069,31 @@
         list-style: none;
         padding: 0;
         display: grid;
-        gap: 0.65rem;
+        gap: 0.62rem;
       }
 
-      .panel-bullets li {
+      .spot-btn {
+        width: 100%;
+        text-align: left;
         display: flex;
         align-items: flex-start;
         gap: 0.65rem;
-        padding: 0.75rem 0.95rem;
+        padding: 0.78rem 0.95rem;
         border-radius: var(--r-sm);
         background-color: var(--surface);
         border: 1px solid var(--hairline);
         font-size: 0.9rem;
+        line-height: 1.48;
         color: var(--ink);
+        cursor: pointer;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s var(--ease-out);
+      }
+
+      .spot-btn:hover,
+      .spot-btn.is-active {
+        border-color: var(--ink);
+        box-shadow: 0 6px 18px -10px rgba(23, 23, 26, 0.16);
+        transform: translateX(3px);
       }
 
       .bullet-bar {
@@ -861,7 +1101,13 @@
         height: 18px;
         border-radius: 4px;
         flex-shrink: 0;
-        margin-top: 3px;
+        margin-top: 2px;
+      }
+
+      .spotlight-caption {
+        font-family: var(--font-round);
+        font-size: 0.77rem;
+        color: var(--ink-3);
       }
 
       @media (max-width: 840px) {
@@ -874,15 +1120,46 @@
         }
       }
 
-      /* Slide 3: Boarding Pass Download + Seamless Warm Footer */
+      /* Slide 3: Boarding Pass Smart Ticket + Inline QR + Smooth Accordion */
       .boarding-pass {
         position: relative;
         background-color: var(--surface-ink);
+        background-image: radial-gradient(circle at 88% 20%, rgba(123, 45, 142, 0.24) 0%, transparent 46%),
+                          radial-gradient(circle at 14% 88%, rgba(0, 153, 51, 0.16) 0%, transparent 42%);
         color: var(--ink-inverse);
         border-radius: var(--r-xl);
         overflow: hidden;
-        padding: clamp(2rem, 4.5vw, 3.5rem);
-        box-shadow: 0 28px 60px -24px rgba(23, 23, 26, 0.32);
+        padding: clamp(2rem, 4.5vw, 3.25rem);
+        box-shadow: 0 32px 68px -24px rgba(23, 23, 26, 0.36);
+      }
+
+      /* Ticket Edge Cutouts matching the outer cream-warm transition */
+      .boarding-pass::before,
+      .boarding-pass::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #F8F5EE;
+        transform: translateY(-50%);
+        z-index: 3;
+      }
+
+      .boarding-pass::before {
+        left: -12px;
+      }
+
+      .boarding-pass::after {
+        right: -12px;
+      }
+
+      @media (max-width: 840px) {
+        .boarding-pass::before,
+        .boarding-pass::after {
+          display: none;
+        }
       }
 
       .pass-stripe {
@@ -897,15 +1174,36 @@
 
       .pass-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-        gap: 2.25rem 3.5rem;
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        gap: 2.25rem 3rem;
         align-items: center;
       }
 
-      @media (max-width: 840px) {
+      @media (max-width: 860px) {
         .pass-grid {
           grid-template-columns: minmax(0, 1fr);
         }
+      }
+
+      .pass-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: var(--font-round);
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: rgba(252, 251, 248, 0.78);
+        padding: 0.24rem 0.72rem;
+        border-radius: var(--r-pill);
+        border: 1px solid var(--hairline-light);
+        margin-bottom: 1rem;
+      }
+
+      .pass-badge i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: var(--green);
       }
 
       .pass-title {
@@ -920,22 +1218,79 @@
       .pass-lead {
         margin-top: 0.85rem;
         color: var(--ink-inverse-2);
-        max-width: 42ch;
+        max-width: 44ch;
         font-size: 0.96rem;
       }
 
-      .pass-actions {
+      .pass-cta-row {
+        margin-top: 1.55rem;
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.15rem;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.9rem 1.25rem;
       }
 
+      .pass-specs {
+        font-size: 0.82rem;
+        color: rgba(252, 251, 248, 0.62);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Right Boarding Pass Stub with QR Code */
+      .pass-stub {
+        background-color: rgba(255, 255, 255, 0.055);
+        border: 1px solid var(--hairline-light);
+        border-radius: var(--r-lg);
+        padding: 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.05rem;
+      }
+
+      .qr-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .qr-box {
+        width: 88px;
+        height: 88px;
+        padding: 5px;
+        border-radius: 14px;
+        background-color: #FFFFFF;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+      }
+
+      .qr-box svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .qr-meta strong {
+        display: block;
+        font-family: var(--font-round);
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--ink-inverse);
+      }
+
+      .qr-meta span {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: var(--ink-inverse-2);
+      }
+
+      /* Animated Accordion Guide per Modern Web Guidance */
       .install-disclosure {
         width: 100%;
         border-top: 1px solid var(--hairline-light);
-        padding-top: 0.95rem;
-        font-size: 0.86rem;
+        padding-top: 0.85rem;
+        font-size: 0.85rem;
         color: var(--ink-inverse-2);
       }
 
@@ -946,15 +1301,40 @@
         list-style: none;
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        gap: 0.55rem;
       }
 
       .install-disclosure summary::-webkit-details-marker {
         display: none;
       }
 
+      .install-disclosure summary::before {
+        content: "+";
+        display: inline-grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.12);
+        font-size: 0.9rem;
+        transition: transform 0.22s var(--ease-out);
+      }
+
+      .install-disclosure[open] summary::before {
+        transform: rotate(45deg);
+      }
+
+      .install-disclosure::details-content {
+        overflow: clip;
+        contain: layout;
+      }
+
+      .install-disclosure:not([open])::details-content {
+        block-size: 0;
+      }
+
       .install-disclosure ol {
-        margin-top: 0.8rem;
+        margin-top: 0.75rem;
         padding-left: 1.15rem;
         display: grid;
         gap: 0.35rem;
@@ -967,7 +1347,7 @@
         align-items: center;
         gap: 0.65rem;
         font-size: 0.78rem;
-        color: rgba(252, 251, 248, 0.62);
+        color: rgba(252, 251, 248, 0.64);
         font-variant-numeric: tabular-nums;
       }
 
@@ -978,13 +1358,14 @@
         color: var(--ink-inverse);
         font-size: 0.76rem;
         font-weight: 600;
-        padding: 0.26rem 0.7rem;
+        padding: 0.26rem 0.72rem;
         border-radius: var(--r-pill);
         cursor: pointer;
+        transition: background-color 0.15s ease;
       }
 
       .copy-btn:hover {
-        background-color: rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.12);
       }
 
       .footer-colophon {
@@ -1017,21 +1398,32 @@
       }
 
       .footer-credit {
-        margin-top: 1.1rem;
+        margin-top: 1.15rem;
         text-align: center;
         font-family: var(--font-hand);
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         color: var(--ink-3);
       }
     }
 
     @layer motion {
       @media (prefers-reduced-motion: no-preference) {
+        @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+          .scroll-progress {
+            animation: growScroll linear both;
+            animation-timeline: scroll(block root);
+          }
+          @keyframes growScroll {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+          }
+        }
+
         .hero-copy-col {
-          animation: subtleSettle 0.38s var(--ease-out) both;
+          animation: subtleSettle 0.4s var(--ease-out) both;
         }
         .hero-phones {
-          animation: subtleSettle 0.44s var(--ease-out) both;
+          animation: subtleSettle 0.48s var(--ease-out) both;
         }
         .hero-float {
           animation: gentleFloat 6.5s ease-in-out infinite;
@@ -1039,23 +1431,48 @@
         .hero-float-alt {
           animation: gentleFloatAlt 7.5s ease-in-out infinite;
         }
+
+        .train-pulse {
+          offset-rotate: auto;
+          animation: rideTrack 9s linear infinite;
+        }
+        .train-pulse--green {
+          animation-duration: 11s;
+          animation-delay: -3s;
+        }
+        .train-pulse--yellow {
+          animation-duration: 8s;
+          animation-delay: -1.5s;
+        }
+
         @keyframes subtleSettle {
           from { transform: translateY(8px); }
           to { transform: translateY(0); }
         }
         @keyframes gentleFloat {
-          0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
-          50% { transform: translateY(-7px) rotate(-1.2deg); }
+          0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+          50% { transform: translateY(-7px) rotate(-1.5deg); }
         }
         @keyframes gentleFloatAlt {
           0%, 100% { transform: translateY(0px) rotate(4.2deg); }
           50% { transform: translateY(6px) rotate(4.2deg); }
         }
+        @keyframes rideTrack {
+          0% { offset-distance: 0%; opacity: 0; }
+          10% { opacity: 0.9; }
+          90% { opacity: 0.9; }
+          100% { offset-distance: 100%; opacity: 0; }
+        }
+
+        .install-disclosure::details-content {
+          transition: block-size 0.28s var(--ease-out), content-visibility 0.28s;
+          transition-behavior: allow-discrete;
+        }
 
         .reveal-up {
           opacity: 0;
           transform: translateY(18px);
-          transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+          transition: opacity 0.58s var(--ease-out), transform 0.58s var(--ease-out);
         }
         .reveal-up.is-visible {
           opacity: 1;
@@ -1071,16 +1488,22 @@
         }
         .hero-float,
         .hero-float-alt,
+        .train-pulse,
         .reveal-up {
           animation: none !important;
           opacity: 1 !important;
           transform: none !important;
+        }
+        .train-pulse {
+          display: none;
         }
       }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="nav-capsule" id="nav-capsule">
       <a href="#top" class="brand">
@@ -1119,14 +1542,10 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy-col">
-          <div class="kicker">
-            <span class="kicker-dots" aria-hidden="true">
-              <i style="background: var(--purple);"></i>
-              <i style="background: var(--green);"></i>
-              <i style="background: var(--yellow);"></i>
-              <i style="background: var(--pink);"></i>
-            </span>
-            <span>Bengaluru Transit &amp; Neighbourhood Guide</span>
+          <div class="route-ticker-pill" aria-live="polite">
+            <i class="ticker-dot" id="ticker-dot" aria-hidden="true"></i>
+            <span class="ticker-text" id="ticker-text">Purple Line · M.G. Road → Church Street (Exit C)</span>
+            <button type="button" class="ticker-cycle-btn" id="ticker-next" aria-label="Next Bengaluru metro highlight">Next</button>
           </div>
 
           <h1 class="hero-title">
@@ -1167,16 +1586,19 @@
           </div>
         </div>
 
-        <div class="hero-stage">
+        <div class="hero-stage" id="hero-stage">
           <svg class="hero-track-bg" viewBox="0 0 500 500" fill="none" aria-hidden="true">
-            <circle cx="255" cy="250" r="188" fill="#F4EFE4" opacity="0.72"/>
-            <path d="M24 300 C 120 220, 210 330, 320 230 S 440 120, 488 155" stroke="#7B2D8E" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
-            <path d="M40 160 C 155 190, 225 360, 360 390" stroke="#009933" stroke-opacity="0.2" stroke-width="5" stroke-linecap="round"/>
-            <path d="M250 315 C 310 340, 390 380, 470 435" stroke="#D9A300" stroke-opacity="0.25" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="255" cy="250" r="192" fill="#F4EDE1" opacity="0.78"/>
+            <path id="arc-purple" d="M24 300 C 120 220, 210 330, 320 230 S 440 120, 488 155" stroke="#7B2D8E" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
+            <path id="arc-green" d="M40 160 C 155 190, 225 360, 360 390" stroke="#009933" stroke-opacity="0.2" stroke-width="5" stroke-linecap="round"/>
+            <path id="arc-yellow" d="M250 315 C 310 340, 390 380, 470 435" stroke="#D9A300" stroke-opacity="0.25" stroke-width="4.5" stroke-linecap="round"/>
+            <circle class="train-pulse" r="5" fill="#7B2D8E" stroke="#FFFFFF" stroke-width="2" style="offset-path: path('M24 300 C 120 220, 210 330, 320 230 S 440 120, 488 155');"/>
+            <circle class="train-pulse train-pulse--green" r="4.5" fill="#009933" stroke="#FFFFFF" stroke-width="2" style="offset-path: path('M40 160 C 155 190, 225 360, 360 390');"/>
+            <circle class="train-pulse train-pulse--yellow" r="4.5" fill="#D9A300" stroke="#FFFFFF" stroke-width="2" style="offset-path: path('M250 315 C 310 340, 390 380, 470 435');"/>
           </svg>
 
-          <div class="hero-phones">
-            <figure class="phone-frame hero-phone-front hero-float">
+          <div class="hero-phones" id="hero-phones">
+            <figure class="phone-frame hero-phone-front hero-float" title="Click to toggle map front view">
               <img
                 src="./assets/screen-explore.jpg"
                 width="717"
@@ -1186,7 +1608,7 @@
               >
             </figure>
 
-            <figure class="phone-frame hero-phone-back hero-float-alt">
+            <figure class="phone-frame hero-phone-back hero-float-alt" title="Click to bring Vector Map forward">
               <img
                 src="./assets/screen-map-light.jpg"
                 width="717"
@@ -1196,6 +1618,8 @@
               >
             </figure>
           </div>
+
+          <button type="button" class="hero-swap-hint" id="swap-hero-phones">Switch front screen</button>
         </div>
       </div>
     </section>
@@ -1206,7 +1630,10 @@
         <div class="theater-head reveal-up">
           <div>
             <div class="kicker">
-              <span class="kicker-dots" aria-hidden="true"><i style="background: var(--purple);"></i></span>
+              <span class="kicker-dots" aria-hidden="true">
+                <i style="background: var(--purple);"></i>
+                <i style="background: var(--green);"></i>
+              </span>
               <span>Inside the Android App</span>
             </div>
             <h2 class="section-heading">Four screens built for an actual metro trip.</h2>
@@ -1222,7 +1649,7 @@
           </div>
         </div>
 
-        <div class="theater-stage reveal-up">
+        <div class="theater-stage reveal-up" id="theater-stage">
           <div class="theater-phone-wrap">
             <figure class="phone-frame theater-phone">
               <img
@@ -1232,6 +1659,9 @@
                 height="1600"
                 alt="Namma Metro Discovery Vector Map in Day mode."
               >
+              <div class="screen-spotlight" id="screen-spotlight" aria-hidden="true">
+                <div class="spotlight-band" id="spotlight-band"></div>
+              </div>
             </figure>
 
             <div class="map-theme-switch" id="map-theme-controls" role="group" aria-label="Switch map preview appearance">
@@ -1240,64 +1670,96 @@
             </div>
           </div>
 
-          <div>
+          <div class="theater-copy-wrap">
             <div class="theater-panel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" tabindex="0">
               <div class="panel-card">
-                <span class="panel-tag">Map &amp; Underground Mode</span>
+                <div class="panel-top-row">
+                  <span class="panel-tag">Map &amp; Underground Mode</span>
+                  <div class="step-controls">
+                    <button type="button" class="step-arrow" data-step="-1" aria-label="Previous screen">&#8592;</button>
+                    <span>01 / 04</span>
+                    <button type="button" class="step-arrow" data-step="1" aria-label="Next screen">&#8594;</button>
+                  </div>
+                </div>
                 <h3 class="panel-title">Fast above ground, readable below it.</h3>
                 <p class="panel-copy">
                   Pan smooth curved tracks across all four operational corridors, pin Quick Stops along the bottom bar, and flip to Night styling during evening commutes.
                 </p>
                 <ul class="panel-bullets">
-                  <li><span class="bullet-bar" style="background: var(--purple);"></span><span>Built-in offline schematic kicks in smoothly when underground tunnels drop mobile signal.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--green);"></span><span>One-tap Quick Stops jump straight to Majestic, Indiranagar, or M.G. Road without typing.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--yellow);"></span><span>88 operational stations stored locally with zero account login required.</span></li>
+                  <li><button type="button" class="spot-btn" data-top="8" data-h="16"><span class="bullet-bar" style="background: var(--purple);"></span><span>Filter corridors or search any of the 88 operational stations from the top bar.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="26" data-h="46"><span class="bullet-bar" style="background: var(--green);"></span><span>Built-in offline schematic kicks in smoothly when underground tunnels drop mobile signal.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="74" data-h="22"><span class="bullet-bar" style="background: var(--yellow);"></span><span>One-tap Quick Stops jump straight to Majestic, Indiranagar, or M.G. Road without typing.</span></button></li>
                 </ul>
+                <span class="spotlight-caption">Tap any highlight above to inspect that region on the phone.</span>
               </div>
             </div>
 
             <div class="theater-panel" role="tabpanel" id="panel-station" aria-labelledby="tab-station" hidden>
               <div class="panel-card">
-                <span class="panel-tag" style="background: var(--green-tint); color: #007828;">Stations &amp; Exits</span>
+                <div class="panel-top-row">
+                  <span class="panel-tag" style="background: var(--green-tint); color: #007828;">Stations &amp; Exits</span>
+                  <div class="step-controls">
+                    <button type="button" class="step-arrow" data-step="-1" aria-label="Previous screen">&#8592;</button>
+                    <span>02 / 04</span>
+                    <button type="button" class="step-arrow" data-step="1" aria-label="Next screen">&#8594;</button>
+                  </div>
+                </div>
                 <h3 class="panel-title">Walk up the right staircase at every station.</h3>
                 <p class="panel-copy">
                   Every station sheet pairs Kannada and English signage with walking radius filters (500 m to 5 km) and mapped exit gates from A through D.
                 </p>
                 <ul class="panel-bullets">
-                  <li><span class="bullet-bar" style="background: var(--green);"></span><span>Verified exit labels prevent crossing wide Bengaluru junctions unnecessarily.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--purple);"></span><span>Open Now filter hides closed kitchens and shops late at night.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--pink);"></span><span>Direct jump buttons to Plan Ride or Pin Commute straight from any stop.</span></li>
+                  <li><button type="button" class="spot-btn" data-top="34" data-h="18"><span class="bullet-bar" style="background: var(--green);"></span><span>Verified exit labels prevent crossing wide Bengaluru junctions unnecessarily.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="53" data-h="16"><span class="bullet-bar" style="background: var(--purple);"></span><span>Open Now filter hides closed kitchens and shops late at night.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="70" data-h="24"><span class="bullet-bar" style="background: var(--pink);"></span><span>Direct jump buttons to Plan Ride or inspect walking minutes straight from the stop sheet.</span></button></li>
                 </ul>
+                <span class="spotlight-caption">Tap any highlight above to inspect that region on the phone.</span>
               </div>
             </div>
 
             <div class="theater-panel" role="tabpanel" id="panel-place" aria-labelledby="tab-place" hidden>
               <div class="panel-card">
-                <span class="panel-tag" style="background: var(--pink-tint); color: #C2185B;">Curated Nearby</span>
+                <div class="panel-top-row">
+                  <span class="panel-tag" style="background: var(--pink-tint); color: #C2185B;">Curated Nearby</span>
+                  <div class="step-controls">
+                    <button type="button" class="step-arrow" data-step="-1" aria-label="Previous screen">&#8592;</button>
+                    <span>03 / 04</span>
+                    <button type="button" class="step-arrow" data-step="1" aria-label="Next screen">&#8594;</button>
+                  </div>
+                </div>
                 <h3 class="panel-title">Bookshops, filter kaapi, and parks steps away.</h3>
                 <p class="panel-copy">
                   Opening any place resolves its true nearest metro stop even if you browsed from a wider 3 km radius, along with walking distance and hours.
                 </p>
                 <ul class="panel-bullets">
-                  <li><span class="bullet-bar" style="background: var(--pink);"></span><span>Matches places to exact exits like Church Street via M.G. Road Exits C &amp; D.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--yellow);"></span><span>Curated neighbourhood guides: Heritage Dosa Houses, Specialty Coffee, Parks &amp; Lakes.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--green);"></span><span>Bookmark spots locally for quick weekend metro walks.</span></li>
+                  <li><button type="button" class="spot-btn" data-top="40" data-h="18"><span class="bullet-bar" style="background: var(--pink);"></span><span>Shows exact closest station and walking distance in metres before you start walking.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="58" data-h="18"><span class="bullet-bar" style="background: var(--yellow);"></span><span>Exit Gates A through D tell you precisely which road or landmark each staircase faces.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="78" data-h="18"><span class="bullet-bar" style="background: var(--green);"></span><span>Bookmark spots locally for weekend Church Street, Cubbon Park, or Indiranagar walks.</span></button></li>
                 </ul>
+                <span class="spotlight-caption">Tap any highlight above to inspect that region on the phone.</span>
               </div>
             </div>
 
             <div class="theater-panel" role="tabpanel" id="panel-routes" aria-labelledby="tab-routes" hidden>
               <div class="panel-card">
-                <span class="panel-tag" style="background: var(--yellow-tint); color: #9C7200;">Route Engine</span>
+                <div class="panel-top-row">
+                  <span class="panel-tag" style="background: var(--yellow-tint); color: #9C7200;">Route Engine</span>
+                  <div class="step-controls">
+                    <button type="button" class="step-arrow" data-step="-1" aria-label="Previous screen">&#8592;</button>
+                    <span>04 / 04</span>
+                    <button type="button" class="step-arrow" data-step="1" aria-label="Next screen">&#8594;</button>
+                  </div>
+                </div>
                 <h3 class="panel-title">Know your interchange and fare before tapping in.</h3>
                 <p class="panel-copy">
                   Pick any origin and destination to get exact stop counts, direction terminus signs, transfer stations, and official BMRCL ₹10–₹90 Token vs Smart Card fares.
                 </p>
                 <ul class="panel-bullets">
-                  <li><span class="bullet-bar" style="background: var(--yellow);"></span><span>Computes interchanges across Majestic, R.V. Road, and Jayadeva Hospital automatically.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--green);"></span><span>Shows both peak and off-peak Smart Card discount savings on every route.</span></li>
-                  <li><span class="bullet-bar" style="background: var(--purple);"></span><span>Lists terminus directions so you board on the correct platform first try.</span></li>
+                  <li><button type="button" class="spot-btn" data-top="44" data-h="16"><span class="bullet-bar" style="background: var(--yellow);"></span><span>Shows total minutes, stops, switches, and exact Token vs Smart Card fares together.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="60" data-h="24"><span class="bullet-bar" style="background: var(--green);"></span><span>Lists platform terminus directions at Majestic, R.V. Road, and Jayadeva interchanges.</span></button></li>
+                  <li><button type="button" class="spot-btn" data-top="85" data-h="11"><span class="bullet-bar" style="background: var(--purple);"></span><span>Preview the complete route line directly on the offline vector metro map.</span></button></li>
                 </ul>
+                <span class="spotlight-caption">Tap any highlight above to inspect that region on the phone.</span>
               </div>
             </div>
           </div>
@@ -1305,7 +1767,7 @@
       </div>
     </section>
 
-    <!-- Slide 3: Integrated Boarding Pass Download + Seamless Warm Footer -->
+    <!-- Slide 3: Boarding Pass Download + QR Code + Footer -->
     <section class="closing-band" id="download">
       <div class="wrap">
         <div class="boarding-pass reveal-up">
@@ -1318,36 +1780,52 @@
 
           <div class="pass-grid">
             <div>
+              <span class="pass-badge"><i aria-hidden="true"></i> SIGNED RELEASE · v1.1.0</span>
               <h2 class="pass-title">Put Bengaluru’s metro in your pocket.</h2>
               <p class="pass-lead">
-                Signed, lightweight Android package with zero ads, zero login walls, and full offline routing for your daily Bengaluru rides.
+                Zero ads, zero login prompts, and full offline route &amp; gate search built for daily commutes across Bengaluru.
               </p>
+
+              <div class="pass-cta-row">
+                <a
+                  class="btn-tactile btn-tactile--light"
+                  href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk"
+                  download="BengaluruMetroDiscovery.apk"
+                >
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3v9.5m0 0l-3.75-3.75M10 12.5l3.75-3.75M3.5 16.5h13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Download APK · 18.4 MB</span>
+                </a>
+
+                <span class="pass-specs">Android 8.0+ · arm64-v8a</span>
+              </div>
             </div>
 
-            <div class="pass-actions">
-              <a
-                class="btn-tactile btn-tactile--light"
-                href="https://github.com/Satishhhh989/namma-metro-app/releases/latest/download/BengaluruMetroDiscovery.apk"
-                download="BengaluruMetroDiscovery.apk"
-              >
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 3v9.5m0 0l-3.75-3.75M10 12.5l3.75-3.75M3.5 16.5h13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Download APK · v1.1.0</span>
-              </a>
+            <div class="pass-stub">
+              <div class="qr-row">
+                <div class="qr-box" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges">
+                    <path fill="#ffffff" d="M0 0h49v49H0z"/>
+                    <path stroke="#17171A" d="M4 4.5h7m2 0h2m3 0h2m2 0h4m1 0h2m3 0h2m1 0h2m1 0h2m1 0h7M4 5.5h1m5 0h1m5 0h2m2 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m4 0h3m4 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m2 0h5m4 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m2 0h5m3 0h3m1 0h1m2 0h2m3 0h1M4 12.5h1m1 0h5m3 0h2m1 0h1m3 0h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h5M4 13.5h1m2 0h3m1 0h1m2 0h1m4 0h1m1 0h8m3 0h9m1 0h1m1 0h1M4 14.5h2m3 0h2m1 0h2m2 0h1m2 0h2m3 0h2m4 0h3m3 0h1m3 0h1M5 15.5h3m3 0h4m1 0h1m2 0h2m1 0h1m2 0h1m5 0h2m2 0h3m1 0h1m1 0h1m1 0h2M4 16.5h1m1 0h6m3 0h2m3 0h2m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m5 0h3M4 17.5h2m2 0h1m2 0h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3M4 18.5h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m2 0h3m5 0h1m1 0h2M4 19.5h1m2 0h2m3 0h1m1 0h7m2 0h4m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m5 0h1M4 20.5h2m1 0h1m1 0h3m4 0h1m3 0h2m1 0h1m1 0h2m1 0h7m1 0h2m1 0h1m1 0h3M5 21.5h2m1 0h1m3 0h1m1 0h1m2 0h2m2 0h4m2 0h1m4 0h1m1 0h3m1 0h4m1 0h2M4 22.5h3m2 0h3m4 0h1m1 0h2m1 0h1m7 0h1m1 0h4m1 0h1m1 0h1m1 0h2M6 23.5h1m6 0h1m2 0h11m1 0h1m3 0h1m3 0h1m1 0h1m1 0h2m1 0h1M9 24.5h2m4 0h1m3 0h1m3 0h1m1 0h1m2 0h3m2 0h1m5 0h1m1 0h4M4 25.5h4m3 0h1m1 0h5m1 0h7m1 0h1m1 0h2m1 0h10m1 0h2M7 26.5h7m3 0h1m1 0h1m2 0h1m6 0h4m1 0h1m1 0h2m1 0h3M5 27.5h1m1 0h3m4 0h1m4 0h1m2 0h2m1 0h2m4 0h2m6 0h3m1 0h1M4 28.5h4m1 0h3m1 0h2m1 0h2m1 0h1m1 0h1m4 0h5m1 0h2M7 29.5h1m3 0h1m1 0h1m1 0h6m1 0h4m1 0h1m4 0h1m2 0h1m2 0h4m2 0h1M5 30.5h1m1 0h5m1 0h3m2 0h1m6 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1M4 31.5h1m3 0h2m2 0h1m2 0h3m2 0h1m3 0h2m1 0h1m3 0h1m3 0h5m1 0h1M4 32.5h4m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m2 0h1m2 0h4m1 0h4m3 0h1m1 0h2M4 33.5h4m1 0h1m1 0h2m2 0h3m3 0h2m2 0h1m1 0h1m1 0h1m2 0h3m1 0h3m1 0h1m1 0h1m1 0h1M4 34.5h1m5 0h2m1 0h2m1 0h1m3 0h1m3 0h1m3 0h1m1 0h4m2 0h3m1 0h2M4 35.5h1m2 0h1m1 0h1m1 0h1m4 0h1m5 0h1m2 0h1m1 0h1m4 0h1m2 0h4M4 36.5h1m3 0h1m1 0h2m1 0h2m3 0h1m1 0h2m4 0h5m2 0h1m1 0h9M12 37.5h1m1 0h1m2 0h1m1 0h2m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h2M4 38.5h7m3 0h6m2 0h1m1 0h1m1 0h1m4 0h1m1 0h4m1 0h1m1 0h3M4 39.5h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m2 0h3m2 0h2m3 0h1m2 0h1M4 40.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h6m1 0h1m1 0h1m2 0h5m1 0h3M4 41.5h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h2m2 0h3m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h4M4 42.5h1m1 0h3m1 0h1m1 0h2m6 0h3m1 0h2m3 0h1m1 0h2m2 0h1m1 0h5M4 43.5h1m5 0h1m7 0h1m4 0h5m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1M4 44.5h7m1 0h1m2 0h1m5 0h4m1 0h5m2 0h1m1 0h1m1 0h4m1 0h1"/>
+                  </svg>
+                </div>
+
+                <div class="qr-meta">
+                  <strong>Scan to grab the APK</strong>
+                  <span>Point your Android camera here to download the APK directly to your phone.</span>
+                </div>
+              </div>
 
               <details class="install-disclosure">
-                <summary>
-                  <span>Android install guide &amp; SHA-256 verification</span>
-                  <span>+</span>
-                </summary>
+                <summary>Android install guide &amp; SHA-256 verification</summary>
                 <ol>
-                  <li>Tap Download APK to save <code>BengaluruMetroDiscovery.apk</code> directly to your phone.</li>
-                  <li>Open the file from your Chrome download notification or Downloads app.</li>
+                  <li>Tap Download APK to save <code>BengaluruMetroDiscovery.apk</code>.</li>
+                  <li>Open it from your Chrome notification or Downloads app.</li>
                   <li>Allow Chrome to install unknown apps if prompted, then tap Install.</li>
                 </ol>
                 <div class="checksum-line">
-                  <span>18.4 MB (17.6 MiB) · Android 8.0+ · SHA-256 50debfa9…13ec33</span>
+                  <span>18.4 MB (17.6 MiB) · SHA-256 50debfa9…13ec33</span>
                   <button type="button" class="copy-btn" id="copy-sha">Copy SHA-256</button>
                 </div>
               </details>
@@ -1373,17 +1851,80 @@
     (function () {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      // Sticky Capsule Scroll Polish
+      // 1. Scroll-bar fallback when native CSS Scroll-Driven Animation isn't available
+      const progressBar = document.getElementById("scroll-progress");
       const capsule = document.getElementById("nav-capsule");
-      if (capsule) {
-        const onScroll = () => {
-          capsule.classList.toggle("is-compact", window.scrollY > 36);
-        };
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
+      const needsScrollFallback = !(window.CSS && CSS.supports("(animation-timeline: scroll()) and (animation-range: 0% 100%)"));
+
+      const onScroll = () => {
+        if (capsule) capsule.classList.toggle("is-compact", window.scrollY > 36);
+        if (progressBar && needsScrollFallback && !reducedMotion.matches) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progressBar.style.transform = "scaleX(" + Math.min(1, window.scrollY / max).toFixed(3) + ")";
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 2. Hero Live Corridor Ticker Pill
+      const tickerItems = [
+        { color: "#7B2D8E", text: "Purple Line · M.G. Road → Church Street (Exit C)" },
+        { color: "#009933", text: "Green Line · Lalbagh → V.V. Puram (8 min walk)" },
+        { color: "#D9A300", text: "Yellow Line · R.V. Road ↔ Electronic City · 16 stops" },
+        { color: "#E91E63", text: "Pink Line · Jayadeva Interchange → S.G. Palya" }
+      ];
+      const tickerDot = document.getElementById("ticker-dot");
+      const tickerText = document.getElementById("ticker-text");
+      const tickerNext = document.getElementById("ticker-next");
+      let tickerIdx = 0;
+
+      function advanceTicker() {
+        tickerIdx = (tickerIdx + 1) % tickerItems.length;
+        const item = tickerItems[tickerIdx];
+        if (tickerText) tickerText.style.opacity = "0.2";
+        setTimeout(() => {
+          if (tickerDot) tickerDot.style.backgroundColor = item.color;
+          if (tickerText) {
+            tickerText.textContent = item.text;
+            tickerText.style.opacity = "1";
+          }
+        }, 160);
       }
 
-      // Progressive Scroll Reveal Observer
+      if (tickerNext) tickerNext.addEventListener("click", advanceTicker);
+      if (!reducedMotion.matches) {
+        setInterval(advanceTicker, 4200);
+      }
+
+      // 3. Hero Interactive Phone Swap & Subtle 3D Tilt
+      const heroStage = document.getElementById("hero-stage");
+      const heroPhones = document.getElementById("hero-phones");
+      const swapHeroBtn = document.getElementById("swap-hero-phones");
+
+      if (heroPhones) {
+        const toggleSwap = () => {
+          const swapped = heroPhones.classList.toggle("is-swapped");
+          if (swapHeroBtn) {
+            swapHeroBtn.textContent = swapped ? "Bring Explore forward" : "Switch front screen";
+          }
+        };
+        if (swapHeroBtn) swapHeroBtn.addEventListener("click", toggleSwap);
+        heroPhones.addEventListener("click", toggleSwap);
+
+        if (heroStage && !reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+          heroStage.addEventListener("pointermove", (e) => {
+            const rect = heroStage.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            heroPhones.style.transform = `rotateY(${(nx * 5.5).toFixed(2)}deg) rotateX(${(-ny * 4.5).toFixed(2)}deg)`;
+          });
+          heroStage.addEventListener("pointerleave", () => {
+            heroPhones.style.transform = "";
+          });
+        }
+      }
+
+      // 4. Progressive Scroll Reveal Observer
       const reveals = document.querySelectorAll(".reveal-up");
       if (reveals.length && !reducedMotion.matches && "IntersectionObserver" in window) {
         const revObs = new IntersectionObserver((entries, obs) => {
@@ -1399,52 +1940,78 @@
         reveals.forEach((el) => el.classList.add("is-visible"));
       }
 
-      // Interactive App Walkthrough Tabs with View Transitions
+      // 5. Interactive App Walkthrough Tabs + Screen Zone Spotlight
       const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
       const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const theaterStage = document.getElementById("theater-stage");
       const theaterImg = document.getElementById("theater-screen-img");
       const themeSwitch = document.getElementById("map-theme-controls");
       const btnDay = document.getElementById("toggle-day");
       const btnNight = document.getElementById("toggle-night");
+      const spotlight = document.getElementById("screen-spotlight");
+      const spotlightBand = document.getElementById("spotlight-band");
+
       let activeTabId = "tab-map";
       let isNightMap = false;
 
-      const tabScreens = {
-        "tab-map": () => isNightMap ? "./assets/screen-map-dark.jpg" : "./assets/screen-map-light.jpg",
-        "tab-station": () => "./assets/screen-station.jpg",
-        "tab-place": () => "./assets/screen-place.jpg",
-        "tab-routes": () => "./assets/screen-directions.jpg"
+      const tabConfig = {
+        "tab-map": {
+          src: () => isNightMap ? "./assets/screen-map-dark.jpg" : "./assets/screen-map-light.jpg",
+          alt: "Namma Metro Discovery four-line vector map.",
+          accent: "#7B2D8E",
+          glow: "rgba(123, 45, 142, 0.12)"
+        },
+        "tab-station": {
+          src: () => "./assets/screen-station.jpg",
+          alt: "Indiranagar station sheet showing Kannada title, exits button, and dining walk times.",
+          accent: "#009933",
+          glow: "rgba(0, 153, 51, 0.12)"
+        },
+        "tab-place": {
+          src: () => "./assets/screen-place.jpg",
+          alt: "Curated place card with walking distance and Exit Gates A through D.",
+          accent: "#E91E63",
+          glow: "rgba(233, 30, 99, 0.11)"
+        },
+        "tab-routes": {
+          src: () => "./assets/screen-directions.jpg",
+          alt: "Directions sheet with travel time, stop count, interchange, and BMRCL Token/Card fare.",
+          accent: "#D9A300",
+          glow: "rgba(217, 163, 0, 0.15)"
+        }
       };
 
-      const tabAlts = {
-        "tab-map": "Namma Metro Discovery four-line vector map.",
-        "tab-station": "Indiranagar station sheet showing Kannada title, exits button, and dining walk times.",
-        "tab-place": "Curated place card with walking distance and Exit Gates A through D.",
-        "tab-routes": "Directions sheet with travel time, stop count, interchange, and BMRCL Token/Card fare."
-      };
+      function clearSpotlight() {
+        if (spotlight) spotlight.classList.remove("is-on");
+        document.querySelectorAll(".spot-btn.is-active").forEach((b) => b.classList.remove("is-active"));
+      }
 
       function activateTab(tab, focusPanel) {
         activeTabId = tab.id;
+        clearSpotlight();
+        const cfg = tabConfig[tab.id];
+
         const updateDOM = () => {
           if (tab.id !== activeTabId) return;
           for (const t of tabs) {
-            const active = t === tab;
-            t.setAttribute("aria-selected", active ? "true" : "false");
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
           }
           const targetPanelId = "panel-" + tab.id.replace("tab-", "");
           for (const p of panels) {
             const match = p.id === targetPanelId;
             p.hidden = !match;
-            if (match) {
-              p.setAttribute("tabindex", "0");
-            } else {
-              p.removeAttribute("tabindex");
-            }
+            if (match) p.setAttribute("tabindex", "0");
+            else p.removeAttribute("tabindex");
           }
-          if (theaterImg && tabScreens[tab.id]) {
-            theaterImg.src = tabScreens[tab.id]();
-            theaterImg.alt = tabAlts[tab.id] || "";
+          if (theaterImg && cfg) {
+            theaterImg.src = cfg.src();
+            theaterImg.alt = cfg.alt;
           }
+          if (theaterStage && cfg) {
+            theaterStage.style.setProperty("--stage-glow", cfg.glow);
+            theaterStage.style.setProperty("--accent-line", cfg.accent);
+          }
+          document.documentElement.style.setProperty("--accent-line", cfg?.accent || "#7B2D8E");
           if (themeSwitch) {
             themeSwitch.style.visibility = tab.id === "tab-map" ? "visible" : "hidden";
           }
@@ -1455,8 +2022,7 @@
           const vt = document.startViewTransition(updateDOM);
           if (focusPanel) {
             vt.finished.finally(() => {
-              const activeP = document.getElementById("panel-" + tab.id.replace("tab-", ""));
-              activeP?.focus();
+              document.getElementById("panel-" + tab.id.replace("tab-", ""))?.focus();
             });
           }
         } else {
@@ -1483,6 +2049,34 @@
         });
       });
 
+      document.querySelectorAll(".step-arrow").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const curIdx = tabs.findIndex((t) => t.id === activeTabId);
+          const delta = parseInt(btn.getAttribute("data-step") || "1", 10);
+          const next = tabs[(curIdx + delta + tabs.length) % tabs.length];
+          if (next) activateTab(next, false);
+        });
+      });
+
+      // Screen Zone Spotlight Interactions
+      document.querySelectorAll(".spot-btn").forEach((btn) => {
+        const showZone = () => {
+          document.querySelectorAll(".spot-btn.is-active").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          if (spotlight && spotlightBand) {
+            spotlightBand.style.top = btn.dataset.top + "%";
+            spotlightBand.style.height = btn.dataset.h + "%";
+            spotlight.classList.add("is-on");
+          }
+        };
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("is-active")) clearSpotlight();
+          else showZone();
+        });
+        btn.addEventListener("mouseenter", showZone);
+        btn.addEventListener("mouseleave", clearSpotlight);
+      });
+
       if (btnDay && btnNight) {
         const setDayNight = (night) => {
           isNightMap = night;
@@ -1496,7 +2090,7 @@
         btnNight.addEventListener("click", () => setDayNight(true));
       }
 
-      // Copy SHA-256 Feedback
+      // 6. Copy SHA-256 Feedback
       const copyBtn = document.getElementById("copy-sha");
       const fullSha = "50debfa91677fc83f026c46e416758cdaacdacc14e52f94a224944e0d513ec33";
       if (copyBtn && navigator.clipboard) {
